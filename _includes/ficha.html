@@ -1,0 +1,22 @@
+{%- assign p = include.post -%}
+{%- assign sec = site.data.secciones | where: "id", p.seccion | first -%}
+{%- assign color = sec.color | default: "#1d2433" -%}
+{%- assign apellido = site.author | slice: 0, 3 | upcase -%}
+<article class="ficha" data-seccion="{{ p.seccion | default: 'general' }}" style="--sec: {{ color }}">
+  <a class="ficha__link" href="{{ p.url | relative_url }}">
+    <div class="ficha__top">
+      <span class="ficha__cdu">{{ sec.cdu | default: "00" }}<br>{{ apellido }}</span>
+      <div>
+        <p class="ficha__sec">{{ sec.nombre | default: "General" }}</p>
+        <h3 class="ficha__title">{{ p.title }}</h3>
+      </div>
+    </div>
+    <p class="ficha__desc">{{ p.description | default: p.excerpt | strip_html | truncatewords: 30 }}</p>
+    <p class="ficha__meta">
+      {% include fecha.html date=p.date %}
+      {%- if p.nivel -%}<span class="tag">{{ p.nivel }}</span>{%- endif -%}
+      {%- for t in p.tags limit: 3 -%}<span class="tag">#{{ t }}</span>{%- endfor -%}
+    </p>
+    <span class="ficha__hole" aria-hidden="true"></span>
+  </a>
+</article>

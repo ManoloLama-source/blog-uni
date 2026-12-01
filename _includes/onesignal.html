@@ -1,0 +1,13 @@
+{% if site.onesignal_app_id and site.onesignal_app_id != "" %}
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  OneSignalDeferred.push(async function (OneSignal) {
+    await OneSignal.init({
+      appId: "{{ site.onesignal_app_id }}"{% if site.baseurl and site.baseurl != "" %},
+      serviceWorkerPath: "{{ site.baseurl | remove_first: '/' }}/OneSignalSDKWorker.js",
+      serviceWorkerParam: { scope: "{{ site.baseurl }}/" }{% endif %}
+    });
+  });
+</script>
+{% endif %}

@@ -1,0 +1,71 @@
+# ==========================================================
+#  BITS & FICHAS — configuración del blog
+#  Después de editar este archivo GitHub vuelve a generar
+#  la web solo (tarda 1-2 minutos).
+# ==========================================================
+
+title: "Bits & Fichas"
+tagline: "IA y programación para la Información y la Documentación"
+description: "Blog y cursillos de IA, SQL, Python y otras herramientas aplicadas a bibliotecas, archivos y centros de documentación."
+lang: es
+author: Manu
+ciudad: Granada
+timezone: Europe/Madrid
+
+# Con dominio propio (ej. blog.tudominio.es) deja baseurl vacío.
+# Si lo publicas como https://TUUSUARIO.github.io/NOMBRE-REPO pon baseurl: "/NOMBRE-REPO"
+url: ""
+baseurl: ""
+
+# ---------- Comentarios (giscus) — valores de https://giscus.app ----------
+giscus:
+  repo: ""            # ej: "tuusuario/bits-y-fichas"
+  repo_id: ""         # ej: "R_kgDOxxxxxx"
+  category: "Announcements"
+  category_id: ""     # ej: "DIC_kwDOxxxxxx"
+
+# ---------- Avisos (OneSignal) ----------
+# Pega aquí tu App ID. Si lo dejas vacío, "Avisarme" lleva al RSS.
+onesignal_app_id: ""
+
+# ---------- Redes (opcional) ----------
+redes:
+  github: ""
+  linkedin: ""
+  x: ""
+
+# ---------- Cursos ----------
+# Python se ejecuta en el navegador con Pyodide (se descarga solo al pulsar Ejecutar)
+pyodide_cdn: "https://cdn.jsdelivr.net/npm/pyodide@0.29.5/"
+
+collections:
+  cursos:
+    output: true
+    permalink: /cursos/:name/
+  lecciones:
+    output: true
+    permalink: /cursos/:path/
+
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+  - scope: { path: "", type: cursos }
+    values: { layout: curso }
+  - scope: { path: "", type: lecciones }
+    values: { layout: leccion }
+
+# ---------- Jekyll (no hace falta tocar) ----------
+permalink: /articulos/:year/:title/
+markdown: kramdown
+highlighter: rouge
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+feed:
+  path: feed.xml
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor/bundle
+  - plantillas

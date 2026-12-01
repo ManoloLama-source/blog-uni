@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<catalogo biblioteca="Biblioteca Municipal (ficticia)">
+  <registro id="1" tipo="libro">
+    <titulo>Don Quijote de la Mancha</titulo>
+    <autor pais="España">Miguel de Cervantes</autor>
+    <fecha>1605</fecha>
+    <genero>Novela</genero>
+    <ejemplares>4</ejemplares>
+  </registro>
+  <registro id="3" tipo="libro">
+    <titulo>Romancero gitano</titulo>
+    <autor pais="España">Federico García Lorca</autor>
+    <fecha>1928</fecha>
+    <genero>Poesía</genero>
+    <ejemplares>3</ejemplares>
+  </registro>
+  <registro id="6" tipo="libro">
+    <titulo>Cien años de soledad</titulo>
+    <autor pais="Colombia">Gabriel García Márquez</autor>
+    <fecha>1967</fecha>
+    <genero>Novela</genero>
+    <ejemplares>5</ejemplares>
+  </registro>
+  <registro id="9" tipo="libro">
+    <titulo>Ficciones</titulo>
+    <autor pais="Argentina">Jorge Luis Borges</autor>
+    <fecha>1944</fecha>
+    <genero>Cuento</genero>
+    <ejemplares>2</ejemplares>
+  </registro>
+  <registro id="11" tipo="libro">
+    <titulo>La casa de los espíritus</titulo>
+    <autor pais="Chile">Isabel Allende</autor>
+    <fecha>1982</fecha>
+    <genero>Novela</genero>
+    <ejemplares>3</ejemplares>
+  </registro>
+  <registro id="12" tipo="libro">
+    <titulo>Nada</titulo>
+    <autor pais="España">Carmen Laforet</autor>
+    <fecha>1945</fecha>
+    <genero>Novela</genero>
+    <ejemplares>2</ejemplares>
+  </registro>
+  <registro id="13" tipo="libro">
+    <titulo>Rayuela</titulo>
+    <autor pais="Argentina">Julio Cortázar</autor>
+    <fecha>1963</fecha>
+    <genero>Novela</genero>
+    <ejemplares>2</ejemplares>
+  </registro>
+  <registro id="18" tipo="libro">
+    <titulo>Poeta de guardia</titulo>
+    <autor pais="España">Gloria Fuertes</autor>
+    <fecha>1968</fecha>
+    <genero>Poesía</genero>
+    <ejemplares>1</ejemplares>
+  </registro>
+</catalogo>

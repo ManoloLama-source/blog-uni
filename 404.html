@@ -1,0 +1,23 @@
+---
+layout: default
+permalink: /404.html
+title: Ficha no encontrada
+---
+<section class="error404">
+  <div class="ficha-hero" aria-hidden="true">
+    <div class="ficha-hero__top">
+      <span class="ficha-hero__cdu">404<br>???</span>
+      <p><b>Ficha no encontrada</b> : esta signatura no existe en el catálogo. — [s.l.] : [s.n.], [s.a.].</p>
+    </div>
+    <div class="terminal">
+      <div class="terminal__bar"><i></i><i></i><i></i><span>catalogo.db</span></div>
+      <pre class="terminal__body"><code>SELECT * FROM paginas
+WHERE url = 'esta';
+-- 0 filas</code><span class="cursor">▌</span></pre>
+    </div>
+    <span class="ficha-hero__hole"></span>
+  </div>
+  <h1 class="doc__title">Esta página no está en el fichero</h1>
+  <p class="doc__lead">Puede que la hayan cambiado de cajón. Vuelve al catálogo y búscala desde allí.</p>
+  <a class="btn" href="{{ '/' | relative_url }}">Volver al inicio</a>
+</section>

@@ -1,0 +1,19 @@
+<footer class="footer">
+  <div class="footer__inner">
+    <div>
+      <p class="footer__logo">{{ site.title }}</p>
+      <p class="footer__tag">{{ site.tagline }}</p>
+    </div>
+    <ul class="footer__links">
+      <li><a href="{{ '/cursos/' | relative_url }}">Cursos</a></li>
+      <li><a href="{{ '/ejercicios/' | relative_url }}">Ejercicios</a></li>
+      <li><a href="{{ '/recursos/' | relative_url }}">Recursos</a></li>
+      <li><a href="{{ '/sobre/' | relative_url }}">Sobre el blog</a></li>
+      <li><a href="{{ '/feed.xml' | relative_url }}">RSS</a></li>
+      {%- if site.redes.github and site.redes.github != "" -%}<li><a href="{{ site.redes.github }}">GitHub</a></li>{%- endif -%}
+      {%- if site.redes.linkedin and site.redes.linkedin != "" -%}<li><a href="{{ site.redes.linkedin }}">LinkedIn</a></li>{%- endif -%}
+      {%- if site.redes.x and site.redes.x != "" -%}<li><a href="{{ site.redes.x }}">X</a></li>{%- endif -%}
+    </ul>
+  </div>
+  <p class="footer__small">© {{ site.time | date: "%Y" }} {{ site.author }} · {{ site.ciudad }} · Hecho con Jekyll y alojado en GitHub Pages</p>
+</footer>

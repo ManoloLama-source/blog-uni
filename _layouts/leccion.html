@@ -1,0 +1,75 @@
+---
+layout: default
+---
+{%- assign curso = site.cursos | where: "codigo", page.curso | first -%}
+{%- assign lecciones = site.lecciones | where: "curso", page.curso | sort: "orden" -%}
+{%- assign anterior = nil -%}{%- assign siguiente = nil -%}{%- assign num = 0 -%}
+{%- for l in lecciones -%}
+  {%- if l.url == page.url -%}
+    {%- assign num = forloop.index -%}
+    {%- assign i_ant = forloop.index0 | minus: 1 -%}
+    {%- if i_ant >= 0 -%}{%- assign anterior = lecciones[i_ant] -%}{%- endif -%}
+    {%- assign siguiente = lecciones[forloop.index] -%}
+  {%- endif -%}
+{%- endfor -%}
+<div class="leccion" style="--sec: {{ curso.color | default: '#1f9d6b' }}">
+  <aside class="leccion__side">
+    <a class="leccion__curso" href="{{ curso.url | relative_url }}">← {{ curso.title }}</a>
+    <div class="progreso progreso--mini" data-curso="{{ page.curso }}" data-total="{{ lecciones.size }}">
+      <div class="progreso__bar"><i></i></div>
+      <span class="progreso__txt"></span>
+    </div>
+    <ol class="temario temario--side">
+      {%- for l in lecciones -%}
+      <li data-leccion="{{ l.url }}"{% if l.url == page.url %} class="is-actual"{% endif %}>
+        <a href="{{ l.url | relative_url }}"{% if l.url == page.url %} aria-current="page"{% endif %}>
+          <span class="temario__n">{{ forloop.index | prepend: "0" | slice: -2, 2 }}</span>
+          <span class="temario__t">{{ l.title }}</span>
+          <span class="temario__ok" aria-hidden="true">✓</span>
+        </a>
+      </li>
+      {%- endfor -%}
+    </ol>
+  </aside>
+
+  <article class="doc doc--leccion">
+    <header class="doc__head">
+      <p class="kicker">{{ curso.title }} · Lección {{ num }} de {{ lecciones.size }}</p>
+      <h1 class="doc__title">{{ page.title }}</h1>
+      {%- if page.description -%}<p class="doc__lead">{{ page.description }}</p>{%- endif -%}
+      {%- if page.objetivos -%}
+      <div class="objetivos">
+        <p>En esta lección aprenderás a:</p>
+        <ul>{%- for o in page.objetivos -%}<li>{{ o }}</li>{%- endfor -%}</ul>
+      </div>
+      {%- endif -%}
+      <div class="ejercicios-contador" hidden>
+        <span class="ejercicios-contador__txt"></span>
+        <span class="ejercicios-contador__puntos"></span>
+      </div>
+    </header>
+
+    <div class="prose">
+      {{ content }}
+    </div>
+
+    <div class="leccion__fin">
+      <button class="btn btn--check" type="button" data-completar="{{ page.url }}" data-curso="{{ page.curso }}">
+        <span class="no">Marcar como completada</span><span class="si">✓ Lección completada</span>
+      </button>
+    </div>
+
+    <nav class="pager" aria-label="Lecciones">
+      {%- if anterior -%}
+      <a href="{{ anterior.url | relative_url }}"><small>← Lección anterior</small>{{ anterior.title }}</a>
+      {%- else -%}<span></span>{%- endif -%}
+      {%- if siguiente -%}
+      <a class="pager__next" href="{{ siguiente.url | relative_url }}"><small>Siguiente lección →</small>{{ siguiente.title }}</a>
+      {%- else -%}
+      <a class="pager__next" href="{{ curso.url | relative_url }}"><small>Fin del curso →</small>Volver al temario</a>
+      {%- endif -%}
+    </nav>
+
+    {% include giscus.html %}
+  </article>
+</div>

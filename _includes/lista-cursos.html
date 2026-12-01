@@ -1,0 +1,20 @@
+{%- assign cursos = site.cursos | sort: "orden" -%}
+{%- assign limite = include.limite | default: 99 -%}
+<div class="cursos">
+  {%- for c in cursos limit: limite -%}
+  {%- assign n = site.lecciones | where: "curso", c.codigo | size -%}
+  <a class="curso-card{% if n == 0 %} is-prox{% endif %}" href="{{ c.url | relative_url }}" style="--sec: {{ c.color }}">
+    <span class="curso-card__lang">{{ c.lenguaje }}</span>
+    <h3>{{ c.title }}</h3>
+    <p>{{ c.description }}</p>
+    <span class="curso-card__foot">
+      {%- if n > 0 -%}
+      <span>{{ n }} {% if n == 1 %}lección{% else %}lecciones{% endif %} · {{ c.nivel }}</span>
+      <span class="progreso-chip" data-curso="{{ c.codigo }}" data-total="{{ n }}"></span>
+      {%- else -%}
+      <span class="tag">Próximamente</span>
+      {%- endif -%}
+    </span>
+  </a>
+  {%- endfor -%}
+</div>

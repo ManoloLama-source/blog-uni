@@ -1,0 +1,13 @@
+---
+layout: default
+---
+<article class="doc">
+  <header class="doc__head">
+    <p class="kicker">{{ page.kicker | default: site.title }}</p>
+    <h1 class="doc__title">{{ page.title }}</h1>
+    {%- if page.description -%}<p class="doc__lead">{{ page.description }}</p>{%- endif -%}
+  </header>
+  <div class="prose">
+    {{ content }}
+  </div>
+</article>

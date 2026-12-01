@@ -1,0 +1,164 @@
+[
+  {
+    "id": 1,
+    "titulo": "Don Quijote de la Mancha",
+    "autor": "Miguel de Cervantes",
+    "pais": "España",
+    "anio": 1605,
+    "genero": "Novela",
+    "ejemplares": 4
+  },
+  {
+    "id": 2,
+    "titulo": "Novelas ejemplares",
+    "autor": "Miguel de Cervantes",
+    "pais": "España",
+    "anio": 1613,
+    "genero": "Novela",
+    "ejemplares": 2
+  },
+  {
+    "id": 3,
+    "titulo": "Romancero gitano",
+    "autor": "Federico García Lorca",
+    "pais": "España",
+    "anio": 1928,
+    "genero": "Poesía",
+    "ejemplares": 3
+  },
+  {
+    "id": 4,
+    "titulo": "Bodas de sangre",
+    "autor": "Federico García Lorca",
+    "pais": "España",
+    "anio": 1933,
+    "genero": "Teatro",
+    "ejemplares": 2
+  },
+  {
+    "id": 5,
+    "titulo": "La casa de Bernarda Alba",
+    "autor": "Federico García Lorca",
+    "pais": "España",
+    "anio": 1945,
+    "genero": "Teatro",
+    "ejemplares": 3
+  },
+  {
+    "id": 6,
+    "titulo": "Cien años de soledad",
+    "autor": "Gabriel García Márquez",
+    "pais": "Colombia",
+    "anio": 1967,
+    "genero": "Novela",
+    "ejemplares": 5
+  },
+  {
+    "id": 7,
+    "titulo": "Crónica de una muerte anunciada",
+    "autor": "Gabriel García Márquez",
+    "pais": "Colombia",
+    "anio": 1981,
+    "genero": "Novela",
+    "ejemplares": 2
+  },
+  {
+    "id": 8,
+    "titulo": "El amor en los tiempos del cólera",
+    "autor": "Gabriel García Márquez",
+    "pais": "Colombia",
+    "anio": 1985,
+    "genero": "Novela",
+    "ejemplares": 1
+  },
+  {
+    "id": 9,
+    "titulo": "Ficciones",
+    "autor": "Jorge Luis Borges",
+    "pais": "Argentina",
+    "anio": 1944,
+    "genero": "Cuento",
+    "ejemplares": 2
+  },
+  {
+    "id": 10,
+    "titulo": "El Aleph",
+    "autor": "Jorge Luis Borges",
+    "pais": "Argentina",
+    "anio": 1949,
+    "genero": "Cuento",
+    "ejemplares": 2
+  },
+  {
+    "id": 11,
+    "titulo": "La casa de los espíritus",
+    "autor": "Isabel Allende",
+    "pais": "Chile",
+    "anio": 1982,
+    "genero": "Novela",
+    "ejemplares": 3
+  },
+  {
+    "id": 12,
+    "titulo": "Nada",
+    "autor": "Carmen Laforet",
+    "pais": "España",
+    "anio": 1945,
+    "genero": "Novela",
+    "ejemplares": 2
+  },
+  {
+    "id": 13,
+    "titulo": "Rayuela",
+    "autor": "Julio Cortázar",
+    "pais": "Argentina",
+    "anio": 1963,
+    "genero": "Novela",
+    "ejemplares": 2
+  },
+  {
+    "id": 14,
+    "titulo": "Bestiario",
+    "autor": "Julio Cortázar",
+    "pais": "Argentina",
+    "anio": 1951,
+    "genero": "Cuento",
+    "ejemplares": 1
+  },
+  {
+    "id": 15,
+    "titulo": "Primera memoria",
+    "autor": "Ana María Matute",
+    "pais": "España",
+    "anio": 1960,
+    "genero": "Novela",
+    "ejemplares": 1
+  },
+  {
+    "id": 16,
+    "titulo": "La ciudad y los perros",
+    "autor": "Mario Vargas Llosa",
+    "pais": "Perú",
+    "anio": 1963,
+    "genero": "Novela",
+    "ejemplares": 2
+  },
+  {
+    "id": 17,
+    "titulo": "La fiesta del Chivo",
+    "autor": "Mario Vargas Llosa",
+    "pais": "Perú",
+    "anio": 2000,
+    "genero": "Novela",
+    "ejemplares": 1
+  },
+  {
+    "id": 18,
+    "titulo": "Poeta de guardia",
+    "autor": "Gloria Fuertes",
+    "pais": "España",
+    "anio": 1968,
+    "genero": "Poesía",
+    "ejemplares": 1
+  }
+]

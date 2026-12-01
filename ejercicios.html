@@ -1,0 +1,212 @@
+---
+layout: default
+title: Ejercicios
+description: Retos interactivos de SQL, Python, expresiones regulares, XPath, SPARQL, HTML y JavaScript que se corrigen solos.
+permalink: /ejercicios/
+consola: true
+body_class: pagina-retos
+---
+<section class="retos-pag">
+  <header class="retos-pag__head">
+    <p class="kicker">Zona de práctica</p>
+    <h1 class="doc__title">Ejercicios</h1>
+    <p class="doc__lead">Retos para practicar sin salir de la página. Escribe tu respuesta, pulsa <b>✓ Comprobar</b> y te dirá si está bien o qué falla. Tu progreso se guarda en este navegador.</p>
+    <div class="retos-pag__marcador">
+      <div class="marcador">
+        <span class="marcador__n" id="retos-hechos">0</span>
+        <span class="marcador__t">de <span id="retos-total">0</span><br>resueltos</span>
+      </div>
+      <div class="ejercicios-contador" hidden>
+        <span class="ejercicios-contador__txt"></span>
+        <span class="ejercicios-contador__puntos"></span>
+      </div>
+    </div>
+  </header>
+
+  <div class="filtros" role="group" aria-label="Filtrar retos">
+    <div class="filtros__grupo">
+      <span class="filtros__t">Lenguaje</span>
+      <button class="filtro-reto" type="button" data-tipo="lang" data-valor="todos" aria-pressed="true">Todos</button>
+      <button class="filtro-reto" type="button" data-tipo="lang" data-valor="sql" aria-pressed="false">SQL</button>
+      <button class="filtro-reto" type="button" data-tipo="lang" data-valor="python" aria-pressed="false">Python</button>
+      <button class="filtro-reto" type="button" data-tipo="lang" data-valor="regex" aria-pressed="false">Regex</button>
+      <button class="filtro-reto" type="button" data-tipo="lang" data-valor="xpath" aria-pressed="false">XPath</button>
+      <button class="filtro-reto" type="button" data-tipo="lang" data-valor="sparql" aria-pressed="false">SPARQL</button>
+      <button class="filtro-reto" type="button" data-tipo="lang" data-valor="html" aria-pressed="false">HTML</button>
+      <button class="filtro-reto" type="button" data-tipo="lang" data-valor="js" aria-pressed="false">JavaScript</button>
+    </div>
+    <div class="filtros__grupo">
+      <span class="filtros__t">Nivel</span>
+      <button class="filtro-reto" type="button" data-tipo="nivel" data-valor="todos" aria-pressed="true">Todos</button>
+      <button class="filtro-reto" type="button" data-tipo="nivel" data-valor="1" aria-pressed="false">★ Fácil</button>
+      <button class="filtro-reto" type="button" data-tipo="nivel" data-valor="2" aria-pressed="false">★★ Medio</button>
+      <button class="filtro-reto" type="button" data-tipo="nivel" data-valor="3" aria-pressed="false">★★★ Difícil</button>
+    </div>
+    <p class="filtros__n"><span id="retos-n">0</span> retos</p>
+  </div>
+
+  <div class="retos prose">
+
+    <!-- ===================== SQL ===================== -->
+    <article class="reto" data-lang="sql" data-nivel="1">
+      <div class="ejercicio"><p class="reto__meta"><span class="reto__lang">SQL</span><span class="reto__nivel">★ Fácil</span></p><p><strong>Socios de Granada.</strong> ¿Cuántos socios de la biblioteca son de Granada? Usa <code>COUNT(*)</code>.</p></div>
+      <div class="consola" data-lang="sql" data-ejercicio><textarea>-- Escribe aquí tu consulta</textarea><textarea data-rol="solucion">SELECT COUNT(*) FROM socios WHERE ciudad = 'Granada';</textarea></div>
+    </article>
+
+    <article class="reto" data-lang="sql" data-nivel="2">
+      <div class="ejercicio"><p class="reto__meta"><span class="reto__lang">SQL</span><span class="reto__nivel">★★ Medio</span></p><p><strong>Teatro con autor.</strong> Saca el título y el nombre del autor de todas las obras de <em>Teatro</em>. Necesitas unir <code>libros</code> y <code>autores</code>.</p></div>
+      <div class="consola" data-lang="sql" data-ejercicio><textarea>-- Escribe aquí tu consulta</textarea><textarea data-rol="solucion">SELECT l.titulo, a.nombre
+FROM libros l
+JOIN autores a ON l.autor_id = a.id
+WHERE l.genero = 'Teatro';</textarea></div>
+    </article>
+
+    <article class="reto" data-lang="sql" data-nivel="3">
+      <div class="ejercicio"><p class="reto__meta"><span class="reto__lang">SQL</span><span class="reto__nivel">★★★ Difícil</span></p><p><strong>Autores olvidados.</strong> ¿De qué autores no se ha prestado <em>nunca</em> ningún libro? Muestra solo su nombre. Pista: <code>NOT IN</code> con una subconsulta, o <code>LEFT JOIN</code> + <code>IS NULL</code>.</p></div>
+      <div class="consola" data-lang="sql" data-ejercicio><textarea>-- Escribe aquí tu consulta</textarea><textarea data-rol="solucion">SELECT nombre
+FROM autores
+WHERE id NOT IN (
+  SELECT l.autor_id
+  FROM prestamos p
+  JOIN libros l ON p.libro_id = l.id
+);</textarea></div>
+    </article>
+
+    <!-- ===================== Python ===================== -->
+    <article class="reto" data-lang="python" data-nivel="1">
+      <div class="ejercicio"><p class="reto__meta"><span class="reto__lang">Python</span><span class="reto__nivel">★ Fácil</span></p><p><strong>Títulos en mayúsculas.</strong> Recorre la lista con un <code>for</code> e imprime cada título en mayúsculas, uno por línea. Pista: <code>.upper()</code>.</p></div>
+      <div class="consola" data-lang="python" data-ejercicio><textarea>titulos = ["Nada", "Rayuela", "Ficciones", "Bestiario"]
+# Escribe aquí el bucle</textarea><textarea data-rol="solucion">titulos = ["Nada", "Rayuela", "Ficciones", "Bestiario"]
+for t in titulos:
+    print(t.upper())</textarea></div>
+    </article>
+
+    <article class="reto" data-lang="python" data-nivel="2">
+      <div class="ejercicio"><p class="reto__meta"><span class="reto__lang">Python</span><span class="reto__nivel">★★ Medio</span></p><p><strong>El más antiguo.</strong> La lista <code>registros</code> ya está cargada con el catálogo (cada registro es un diccionario). Imprime solo el <strong>título</strong> del libro más antiguo. Recuerda que el año llega como texto.</p></div>
+      <div class="consola" data-lang="python" data-ejercicio><textarea># registros ya está cargado: prueba print(registros[0])
+</textarea><textarea data-rol="solucion">mas_antiguo = min(registros, key=lambda r: int(r["anio"]))
+print(mas_antiguo["titulo"])</textarea><textarea data-rol="preparacion">import csv
+with open("catalogo.csv", encoding="utf-8") as archivo:
+    registros = list(csv.DictReader(archivo))</textarea></div>
+    </article>
+
+    <article class="reto" data-lang="python" data-nivel="3">
+      <div class="ejercicio"><p class="reto__meta"><span class="reto__lang">Python</span><span class="reto__nivel">★★★ Difícil</span></p><p><strong>Ejemplares por género.</strong> Con <code>registros</code>, suma los ejemplares de cada género e imprime una línea por género con el formato <code>Novela: 25</code>. El orden de las líneas da igual.</p></div>
+      <div class="consola" data-lang="python" data-ejercicio><textarea># registros ya está cargado
+totales = {}
+</textarea><textarea data-rol="solucion">totales = {}
+for r in registros:
+    totales[r["genero"]] = totales.get(r["genero"], 0) + int(r["ejemplares"])
+for genero, n in totales.items():
+    print(f"{genero}: {n}")</textarea><textarea data-rol="preparacion">import csv
+with open("catalogo.csv", encoding="utf-8") as archivo:
+    registros = list(csv.DictReader(archivo))</textarea></div>
+    </article>
+
+    <!-- ===================== Regex ===================== -->
+    <article class="reto" data-lang="regex" data-nivel="1">
+      <div class="ejercicio"><p class="reto__meta"><span class="reto__lang">Regex</span><span class="reto__nivel">★ Fácil</span></p><p><strong>Signaturas.</strong> Encuentra las signaturas: tres letras mayúsculas, un espacio y tres minúsculas (como <code>LAF nad</code>).</p></div>
+      <div class="consola" data-lang="regex" data-flags="g" data-ejercicio><textarea data-rol="patron"></textarea><textarea data-rol="texto">Signaturas del carro de devoluciones: N LAF nad, P GAR rom, N COR ray y T GAR bod.
+Revisar también la caja 12 (sin signatura).</textarea><textarea data-rol="solucion">[A-Z]{3} [a-z]{3}</textarea></div>
+    </article>
+
+    <article class="reto" data-lang="regex" data-nivel="2">
+      <div class="ejercicio"><p class="reto__meta"><span class="reto__lang">Regex</span><span class="reto__nivel">★★ Medio</span></p><p><strong>Espacios de más.</strong> El texto viene de un escaneo y tiene espacios repetidos. Busca dos o más espacios seguidos y reemplázalos por uno solo.</p></div>
+      <div class="consola" data-lang="regex" data-flags="g" data-ejercicio><textarea data-rol="patron"></textarea><textarea data-rol="texto">Laforet,   Carmen.  Nada.    Barcelona :  Destino,  1945.</textarea><textarea data-rol="reemplazo"></textarea><textarea data-rol="solucion"> {2,}</textarea><textarea data-rol="solucion-reemplazo"> </textarea></div>
+    </article>
+
+    <article class="reto" data-lang="regex" data-nivel="3">
+      <div class="ejercicio"><p class="reto__meta"><span class="reto__lang">Regex</span><span class="reto__nivel">★★★ Difícil</span></p><p><strong>De encabezamiento a nombre.</strong> Convierte "Apellido, Nombre" en "Nombre Apellido". Ojo con las tildes: necesitarás <code>\p{L}</code> y el modificador <code>u</code>.</p></div>
+      <div class="consola" data-lang="regex" data-flags="gm" data-solucion-flags="gmu" data-ejercicio><textarea data-rol="patron"></textarea><textarea data-rol="texto">Laforet, Carmen
+Cortázar, Julio
+Fuertes, Gloria</textarea><textarea data-rol="reemplazo"></textarea><textarea data-rol="solucion">^(\p{L}+), (\p{L}+)$</textarea><textarea data-rol="solucion-reemplazo">$2 $1</textarea></div>
+    </article>
+
+    <!-- ===================== XPath ===================== -->
+    <article class="reto" data-lang="xpath" data-nivel="1">
+      <div class="ejercicio"><p class="reto__meta"><span class="reto__lang">XPath</span><span class="reto__nivel">★ Fácil</span></p><p><strong>Todos los autores.</strong> Selecciona todos los elementos <code>autor</code> del catálogo, estén donde estén.</p></div>
+      <div class="consola" data-lang="xpath" data-xml="registros.xml" data-ejercicio><textarea data-rol="consulta"></textarea><textarea data-rol="solucion">//autor</textarea></div>
+    </article>
+
+    <article class="reto" data-lang="xpath" data-nivel="2">
+      <div class="ejercicio"><p class="reto__meta"><span class="reto__lang">XPath</span><span class="reto__nivel">★★ Medio</span></p><p><strong>Después de 1950.</strong> Saca los títulos de los registros con <code>fecha</code> posterior a 1950.</p></div>
+      <div class="consola" data-lang="xpath" data-xml="registros.xml" data-ejercicio><textarea data-rol="consulta"></textarea><textarea data-rol="solucion">//registro[fecha &gt; 1950]/titulo</textarea></div>
+    </article>
+
+    <article class="reto" data-lang="xpath" data-nivel="3">
+      <div class="ejercicio"><p class="reto__meta"><span class="reto__lang">XPath</span><span class="reto__nivel">★★★ Difícil</span></p><p><strong>Ejemplares de novela.</strong> Calcula cuántos ejemplares suman, en total, los registros de género <em>Novela</em>. Pista: <code>sum()</code>.</p></div>
+      <div class="consola" data-lang="xpath" data-xml="registros.xml" data-ejercicio><textarea data-rol="consulta"></textarea><textarea data-rol="solucion">sum(//registro[genero='Novela']/ejemplares)</textarea></div>
+    </article>
+
+    <!-- ===================== SPARQL ===================== -->
+    <article class="reto" data-lang="sparql" data-nivel="2">
+      <div class="ejercicio"><p class="reto__meta"><span class="reto__lang">SPARQL</span><span class="reto__nivel">★★ Medio</span></p><p><strong>Cumpleaños de Gloria Fuertes.</strong> Busca en Wikidata a la persona con la etiqueta <code>"Gloria Fuertes"@es</code> y saca su fecha de nacimiento (<code>wdt:P569</code>). Necesita internet.</p></div>
+      <div class="consola" data-lang="sparql" data-ejercicio><textarea># Escribe aquí tu consulta</textarea><textarea data-rol="solucion">SELECT ?nacimiento WHERE {
+  ?persona rdfs:label "Gloria Fuertes"@es ;
+           wdt:P569 ?nacimiento .
+}</textarea></div>
+    </article>
+
+    <article class="reto" data-lang="sparql" data-nivel="3">
+      <div class="ejercicio"><p class="reto__meta"><span class="reto__lang">SPARQL</span><span class="reto__nivel">★★★ Difícil</span></p><p><strong>Obras de Laforet.</strong> Lista las obras cuya autora (<code>wdt:P50</code>) es Carmen Laforet, con su nombre en español. Busca a la autora por su etiqueta.</p></div>
+      <div class="consola" data-lang="sparql" data-ejercicio><textarea># Escribe aquí tu consulta</textarea><textarea data-rol="solucion">SELECT ?obra ?obraLabel WHERE {
+  ?autora rdfs:label "Carmen Laforet"@es .
+  ?obra wdt:P50 ?autora .
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "es,en". }
+}</textarea></div>
+    </article>
+
+    <!-- ===================== HTML ===================== -->
+    <article class="reto" data-lang="html" data-nivel="1">
+      <div class="ejercicio"><p class="reto__meta"><span class="reto__lang">HTML</span><span class="reto__nivel">★ Fácil</span></p><p><strong>Un enlace.</strong> Crea un enlace que diga <em>Catálogo de la BNE</em> y lleve a <code>https://www.bne.es</code>.</p></div>
+      <div class="consola" data-lang="html" data-ejercicio><textarea><!-- Escribe aquí tu enlace --></textarea><textarea data-rol="solucion"><a href="https://www.bne.es">Catálogo de la BNE</a></textarea><textarea data-rol="comprobar">[{"sel":"a[href*='bne.es']","msg":"Hay un enlace que lleva a bne.es"},{"sel":"a","texto":"Catálogo","msg":"El enlace dice «Catálogo de la BNE»"}]</textarea></div>
+    </article>
+
+    <article class="reto" data-lang="html" data-nivel="2">
+      <div class="ejercicio"><p class="reto__meta"><span class="reto__lang">HTML</span><span class="reto__nivel">★★ Medio</span></p><p><strong>Imagen accesible.</strong> Muestra la imagen <code>{{ '/assets/img/estanteria.svg' | relative_url }}</code> con un texto alternativo que la describa, y debajo un párrafo que diga <em>Sala de lectura</em>.</p></div>
+      <div class="consola" data-lang="html" data-ejercicio><textarea><!-- Escribe aquí tu HTML --></textarea><textarea data-rol="solucion"><img src="{{ '/assets/img/estanteria.svg' | relative_url }}" alt="Estantería con libros de colores" width="240">
+<p>Sala de lectura</p></textarea><textarea data-rol="comprobar">[{"sel":"img[src*='estanteria']","msg":"Se muestra la imagen estanteria.svg"},{"sel":"img","attr":"alt","msg":"La imagen tiene texto alternativo (alt)"},{"sel":"p","texto":"Sala de lectura","msg":"Hay un párrafo que dice «Sala de lectura»"}]</textarea></div>
+    </article>
+
+    <article class="reto" data-lang="html" data-nivel="3">
+      <div class="ejercicio"><p class="reto__meta"><span class="reto__lang">HTML</span><span class="reto__nivel">★★★ Difícil</span></p><p><strong>Tabla de novedades.</strong> Haz una tabla con una fila de cabecera (<code>th</code>) <em>Título</em> y <em>Año</em>, y dos filas: <em>Nada, 1945</em> y <em>Rayuela, 1963</em>. Ponle un borde a las celdas con CSS.</p></div>
+      <div class="consola" data-lang="html" data-ejercicio><textarea><!-- Escribe aquí tu tabla --></textarea><textarea data-rol="solucion"><style>
+  th, td { border: 1px solid #1d2433; padding: 6px 10px; }
+</style>
+<table>
+  <tr><th>Título</th><th>Año</th></tr>
+  <tr><td>Nada</td><td>1945</td></tr>
+  <tr><td>Rayuela</td><td>1963</td></tr>
+</table></textarea><textarea data-rol="comprobar">[{"sel":"table","msg":"Hay una tabla"},{"sel":"th","min":2,"msg":"La cabecera tiene dos celdas th"},{"sel":"th","texto":"Año","msg":"Una cabecera dice «Año»"},{"sel":"tr","min":3,"msg":"Tiene al menos 3 filas (cabecera + 2)"},{"sel":"td","texto":"Rayuela","msg":"Aparece «Rayuela» en una celda"},{"sel":"td","texto":"1945","msg":"Aparece el año 1945"},{"sel":"td","css":"border-top-style","valor":"solid","msg":"Las celdas tienen borde"}]</textarea></div>
+    </article>
+
+    <!-- ===================== JavaScript ===================== -->
+    <article class="reto" data-lang="js" data-nivel="1">
+      <div class="ejercicio"><p class="reto__meta"><span class="reto__lang">JavaScript</span><span class="reto__nivel">★ Fácil</span></p><p><strong>¿Cuántos hay?</strong> Ya tienes los libros cargados. Muestra con <code>console.log()</code> cuántos registros hay. Pista: <code>.length</code>.</p></div>
+      <div class="consola" data-lang="js" data-ejercicio><textarea>const libros = await (await fetch(DATOS + "libros.json")).json();
+// Escribe aquí tu código</textarea><textarea data-rol="solucion">const libros = await (await fetch(DATOS + "libros.json")).json();
+console.log(libros.length);</textarea></div>
+    </article>
+
+    <article class="reto" data-lang="js" data-nivel="2">
+      <div class="ejercicio"><p class="reto__meta"><span class="reto__lang">JavaScript</span><span class="reto__nivel">★★ Medio</span></p><p><strong>Literatura argentina.</strong> Muestra, uno por línea, los títulos de los libros cuyo <code>pais</code> es <em>Argentina</em>.</p></div>
+      <div class="consola" data-lang="js" data-ejercicio><textarea>const libros = await (await fetch(DATOS + "libros.json")).json();
+// Escribe aquí tu código</textarea><textarea data-rol="solucion">const libros = await (await fetch(DATOS + "libros.json")).json();
+for (const l of libros.filter(l => l.pais === "Argentina")) {
+  console.log(l.titulo);
+}</textarea></div>
+    </article>
+
+    <article class="reto" data-lang="js" data-nivel="3">
+      <div class="ejercicio"><p class="reto__meta"><span class="reto__lang">JavaScript</span><span class="reto__nivel">★★★ Difícil</span></p><p><strong>Año medio de las novelas.</strong> Calcula la media del año de publicación de las novelas, redondéala con <code>Math.round()</code> y muéstrala. Pista: <code>filter</code> y luego suma con un bucle o con <code>reduce</code>.</p></div>
+      <div class="consola" data-lang="js" data-ejercicio><textarea>const libros = await (await fetch(DATOS + "libros.json")).json();
+// Escribe aquí tu código</textarea><textarea data-rol="solucion">const libros = await (await fetch(DATOS + "libros.json")).json();
+const novelas = libros.filter(l => l.genero === "Novela");
+const suma = novelas.reduce((total, l) => total + l.anio, 0);
+console.log(Math.round(suma / novelas.length));</textarea></div>
+    </article>
+
+  </div>
+
+  {% include cta-avisos.html titulo="¿Quieres más retos?" texto="Activa los avisos y te digo cuándo hay ejercicios nuevos." %}
+</section>

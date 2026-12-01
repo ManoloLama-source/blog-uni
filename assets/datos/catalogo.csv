@@ -1,0 +1,19 @@
+id,titulo,autor,pais,anio,genero,ejemplares
+1,"Don Quijote de la Mancha","Miguel de Cervantes",España,1605,Novela,4
+2,"Novelas ejemplares","Miguel de Cervantes",España,1613,Novela,2
+3,"Romancero gitano","Federico García Lorca",España,1928,Poesía,3
+4,"Bodas de sangre","Federico García Lorca",España,1933,Teatro,2
+5,"La casa de Bernarda Alba","Federico García Lorca",España,1945,Teatro,3
+6,"Cien años de soledad","Gabriel García Márquez",Colombia,1967,Novela,5
+7,"Crónica de una muerte anunciada","Gabriel García Márquez",Colombia,1981,Novela,2
+8,"El amor en los tiempos del cólera","Gabriel García Márquez",Colombia,1985,Novela,1
+9,"Ficciones","Jorge Luis Borges",Argentina,1944,Cuento,2
+10,"El Aleph","Jorge Luis Borges",Argentina,1949,Cuento,2
+11,"La casa de los espíritus","Isabel Allende",Chile,1982,Novela,3
+12,"Nada","Carmen Laforet",España,1945,Novela,2
+13,"Rayuela","Julio Cortázar",Argentina,1963,Novela,2
+14,"Bestiario","Julio Cortázar",Argentina,1951,Cuento,1
+15,"Primera memoria","Ana María Matute",España,1960,Novela,1
+16,"La ciudad y los perros","Mario Vargas Llosa",Perú,1963,Novela,2
+17,"La fiesta del Chivo","Mario Vargas Llosa",Perú,2000,Novela,1
+18,"Poeta de guardia","Gloria Fuertes",España,1968,Poesía,1

@@ -1,0 +1,22 @@
+<section class="comentarios" id="comentarios">
+  <h2 class="h-sec">Comentarios</h2>
+  {% if site.giscus.repo_id and site.giscus.repo_id != "" %}
+  <script src="https://giscus.app/client.js"
+          data-repo="{{ site.giscus.repo }}"
+          data-repo-id="{{ site.giscus.repo_id }}"
+          data-category="{{ site.giscus.category }}"
+          data-category-id="{{ site.giscus.category_id }}"
+          data-mapping="pathname"
+          data-strict="0"
+          data-reactions-enabled="1"
+          data-emit-metadata="0"
+          data-input-position="top"
+          data-theme="light"
+          data-lang="es"
+          data-loading="lazy"
+          crossorigin="anonymous"
+          async></script>
+  {% else %}
+  <p class="aviso-config">Los comentarios aparecerán aquí cuando rellenes la sección <code>giscus</code> de <code>_config.yml</code>.</p>
+  {% endif %}
+</section>

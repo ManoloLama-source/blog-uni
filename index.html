@@ -1,0 +1,68 @@
+---
+layout: default
+body_class: home
+---
+<section class="hero">
+  <div class="hero__glifos" aria-hidden="true"><span style="left:43%;top:24%;--t:20s;--dl:-10s;font-size:0.9rem">SELECT *</span><span style="left:11%;top:73%;--t:15s;--dl:-5s;font-size:0.9rem">004.8</span><span style="left:66%;top:32%;--t:14s;--dl:-1s;font-size:1.5rem">&lt;/&gt;</span><span style="left:55%;top:13%;--t:17s;--dl:-1s;font-size:1.5rem">{ }</span><span style="left:9%;top:77%;--t:15s;--dl:-3s;font-size:0.9rem">//titulo</span><span style="left:75%;top:79%;--t:20s;--dl:-0s;font-size:1rem">print()</span><span style="left:7%;top:76%;--t:16s;--dl:-4s;font-size:1.5rem">02</span><span style="left:20%;top:74%;--t:15s;--dl:-9s;font-size:1.2rem">?obra wdt:P50</span><span style="left:73%;top:28%;--t:15s;--dl:-9s;font-size:1rem">\d{4}</span><span style="left:49%;top:17%;--t:22s;--dl:-11s;font-size:0.9rem">&lt;h1&gt;</span><span style="left:74%;top:12%;--t:23s;--dl:-3s;font-size:1.5rem">JOIN</span><span style="left:89%;top:73%;--t:20s;--dl:-12s;font-size:1.2rem">004.65</span><span style="left:61%;top:79%;--t:21s;--dl:-5s;font-size:1.2rem">for libro in…</span><span style="left:33%;top:28%;--t:25s;--dl:-12s;font-size:1rem">[A-Z]+</span><span style="left:12%;top:78%;--t:18s;--dl:-8s;font-size:1.5rem">json</span></div>
+  <div class="hero__text">
+    <p class="kicker">Blog · Cursillos · Recursos</p>
+    <h1 class="hero__title">La biblioteca también se <em>programa</em>.</h1>
+    <p class="hero__lead">{{ site.description }}</p>
+    <div class="hero__btns">
+      <a class="btn" href="{{ '/cursos/' | relative_url }}">Ver los cursos</a>
+      <a class="btn btn--ghost" href="#articulos">Leer artículos</a>
+    </div>
+  </div>
+
+  <div class="hero__ficha" aria-hidden="true">
+    <div class="ficha-hero">
+      <div class="ficha-hero__top">
+        <span class="ficha-hero__cdu">004.8<br>BIT</span>
+        <p><b>{{ site.title }}</b> : {{ site.tagline | downcase }} / {{ site.author }}. — {{ site.ciudad }}, {{ site.time | date: "%Y" }}.</p>
+      </div>
+      <p class="ficha-hero__notas">1. Inteligencia artificial. 2. Programación. 3. SQL. 4. Documentación. I. Título.</p>
+      <div class="terminal">
+        <div class="terminal__bar"><i></i><i></i><i></i><span>catalogo.db</span></div>
+        <pre class="terminal__body"><code id="typer" data-lineas='["SELECT titulo, autor FROM libros", "WHERE materia = &#39;IA&#39;", "ORDER BY anio DESC;", "-- 42 filas encontradas ✓"]'></code><span class="cursor">▌</span></pre>
+      </div>
+      <span class="ficha-hero__hole"></span>
+    </div>
+  </div>
+</section>
+
+<section class="cajonera-wrap" id="secciones">
+  <h2 class="h-sec">Catálogo por secciones <small>(CDU)</small></h2>
+  <div class="cajonera" role="group" aria-label="Filtrar por sección">
+    <button class="cajon is-on" type="button" data-filtro="todas" aria-pressed="true" style="--sec: #1d2433">
+      <span class="cajon__label"><b>0–9</b>Todo</span><span class="cajon__knob" aria-hidden="true"></span>
+    </button>
+    {%- for s in site.data.secciones -%}
+    <button class="cajon" type="button" data-filtro="{{ s.id }}" aria-pressed="false" data-desc="{{ s.descripcion | escape }}" style="--sec: {{ s.color }}">
+      <span class="cajon__label"><b>{{ s.cdu }}</b>{{ s.nombre }}</span><span class="cajon__knob" aria-hidden="true"></span>
+    </button>
+    {%- endfor -%}
+  </div>
+  <p class="cajonera__desc" id="cajonera-desc" aria-live="polite">Todos los artículos del blog, del más nuevo al más antiguo.</p>
+</section>
+
+<section class="articulos" id="articulos" aria-labelledby="t-articulos">
+  <h2 class="h-sec" id="t-articulos">Últimos artículos</h2>
+  {%- if site.posts.size > 0 -%}
+  <div class="fichero" id="fichero">
+    {%- for post in site.posts -%}
+      {% include ficha.html post=post %}
+    {%- endfor -%}
+  </div>
+  <p class="vacio" id="vacio" hidden>Este cajón está vacío… de momento.</p>
+  {%- else -%}
+  <p class="vacio">Todavía no hay artículos. ¡Escribe el primero en la carpeta <code>_posts</code>!</p>
+  {%- endif -%}
+</section>
+
+<section class="cursos-home" aria-labelledby="t-cursos">
+  <div class="cursos-home__head">
+    <h2 class="h-sec" id="t-cursos">Cursillos</h2>
+    <a href="{{ '/cursos/' | relative_url }}">Ver todos →</a>
+  </div>
+  {% include lista-cursos.html limite=6 %}
+</section>

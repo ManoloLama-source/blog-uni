@@ -1,0 +1,65 @@
+---
+layout: default
+---
+{%- assign lecciones = site.lecciones | where: "curso", page.codigo | sort: "orden" -%}
+<article class="curso" style="--sec: {{ page.color | default: '#1f9d6b' }}">
+  <header class="curso__head">
+    <div>
+      <p class="kicker"><a href="{{ '/cursos/' | relative_url }}">Cursos</a> / {{ page.lenguaje }}</p>
+      <h1 class="doc__title">{{ page.title }}</h1>
+      <p class="doc__lead">{{ page.description }}</p>
+      <ul class="curso__datos">
+        <li><b>{{ lecciones.size }}</b> {% if lecciones.size == 1 %}lección{% else %}lecciones{% endif %}</li>
+        <li><b>{{ page.nivel }}</b></li>
+        {%- if page.duracion -%}<li><b>{{ page.duracion }}</b></li>{%- endif -%}
+        {%- if page.practica -%}<li><b>Consola</b> en el navegador</li>{%- endif -%}
+      </ul>
+      {%- if lecciones.size > 0 -%}
+      <a class="btn" href="{{ lecciones.first.url | relative_url }}" data-continuar="{{ page.codigo }}">Empezar el curso →</a>
+      {%- endif -%}
+    </div>
+    <div class="curso__ficha" aria-hidden="true">
+      <span class="curso__lang">{{ page.lenguaje }}</span>
+      <code>{{ page.ejemplo | escape }}</code>
+    </div>
+  </header>
+
+  {%- if lecciones.size > 0 -%}
+  <div class="progreso" data-curso="{{ page.codigo }}" data-total="{{ lecciones.size }}">
+    <div class="progreso__bar"><i></i></div>
+    <span class="progreso__txt">0 de {{ lecciones.size }} lecciones completadas</span>
+  </div>
+  {%- endif -%}
+
+  <div class="curso__grid">
+    <section>
+      <h2 class="h-sec">Temario</h2>
+      {%- if lecciones.size > 0 -%}
+      <ol class="temario">
+        {%- for l in lecciones -%}
+        <li data-leccion="{{ l.url }}">
+          <a href="{{ l.url | relative_url }}">
+            <span class="temario__n">{{ forloop.index | prepend: "0" | slice: -2, 2 }}</span>
+            <span class="temario__t">{{ l.title }}<small>{{ l.description }}</small></span>
+            <span class="temario__ok" aria-hidden="true">✓</span>
+          </a>
+        </li>
+        {%- endfor -%}
+      </ol>
+      {%- else -%}
+      <p class="vacio">Este curso está en preparación. Activa los avisos y te digo cuándo sale la primera lección.</p>
+      {%- endif -%}
+      {%- if page.proximas -%}
+      <h3 class="h-mini">Próximamente</h3>
+      <ul class="temario temario--prox">
+        {%- for t in page.proximas -%}<li><span>{{ t }}</span></li>{%- endfor -%}
+      </ul>
+      {%- endif -%}
+    </section>
+    <aside class="prose curso__info">
+      {{ content }}
+    </aside>
+  </div>
+
+  {% include cta-avisos.html titulo="¿Te aviso de las nuevas lecciones?" texto="Cada vez que suba una lección o un curso nuevo te llega una notificación." %}
+</article>

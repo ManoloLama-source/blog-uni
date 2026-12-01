@@ -1,0 +1,58 @@
+---
+layout: default
+---
+{%- assign sec = site.data.secciones | where: "id", page.seccion | first -%}
+{%- assign palabras = content | strip_html | number_of_words -%}
+{%- assign minutos = palabras | divided_by: 200 | floor | plus: 1 -%}
+<article class="doc" style="--sec: {{ sec.color | default: '#1d2433' }}">
+  <header class="doc__head">
+    <a class="sello" href="{{ '/' | relative_url }}#{{ page.seccion | default: 'general' }}">
+      <b>{{ sec.cdu | default: "00" }}</b> {{ sec.nombre | default: "General" }}
+    </a>
+    <h1 class="doc__title">{{ page.title }}</h1>
+    {%- if page.description -%}<p class="doc__lead">{{ page.description }}</p>{%- endif -%}
+    <p class="doc__meta">
+      {% include fecha.html date=page.date %} <span>·</span> <span>{{ minutos }} min de lectura</span>
+      {% if page.nivel %}<span>·</span> <span class="tag">{{ page.nivel }}</span>{% endif %}
+    </p>
+  </header>
+
+  {%- if page.image -%}
+  <figure class="doc__cover">
+    <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: '' }}">
+    {%- if page.image_credit -%}<figcaption>{{ page.image_credit }}</figcaption>{%- endif -%}
+  </figure>
+  {%- endif -%}
+
+  <div class="prose">
+    {{ content }}
+  </div>
+
+  {%- if page.fuentes -%}
+  <aside class="fuentes">
+    <h2>Fuentes y lecturas</h2>
+    <ul>
+      {%- for f in page.fuentes -%}
+      <li><a href="{{ f.url }}" rel="noopener" target="_blank">{{ f.nombre }}</a></li>
+      {%- endfor -%}
+    </ul>
+  </aside>
+  {%- endif -%}
+
+  {%- if page.tags.size > 0 -%}
+  <p class="doc__tags">{%- for t in page.tags -%}<span class="tag">#{{ t }}</span>{%- endfor -%}</p>
+  {%- endif -%}
+
+  {% include cta-avisos.html %}
+
+  <nav class="pager" aria-label="Más artículos">
+    {%- if page.previous -%}
+    <a href="{{ page.previous.url | relative_url }}"><small>← Anterior</small>{{ page.previous.title }}</a>
+    {%- else -%}<span></span>{%- endif -%}
+    {%- if page.next -%}
+    <a class="pager__next" href="{{ page.next.url | relative_url }}"><small>Siguiente →</small>{{ page.next.title }}</a>
+    {%- endif -%}
+  </nav>
+
+  {% include giscus.html %}
+</article>

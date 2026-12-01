@@ -1,0 +1,9 @@
+<aside class="cta-avisos">
+  <div>
+    <p class="cta-avisos__title">{{ include.titulo | default: "¿Te aviso del próximo artículo?" }}</p>
+    <p class="cta-avisos__text">{{ include.texto | default: "Pulsa el botón y te llega una notificación cada vez que publique algo nuevo." }}</p>
+  </div>
+  <button class="btn-avisos btn-avisos--big" type="button" data-avisos>
+    {% include icono-campana.html %}<span>Activar avisos</span>
+  </button>
+</aside>

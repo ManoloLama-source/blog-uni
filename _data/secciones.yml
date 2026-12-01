@@ -1,0 +1,32 @@
+# Secciones del blog, ordenadas con la CDU (Clasificación Decimal Universal).
+# En cada artículo pones   seccion: <id>   y se colorea y filtra sola.
+
+- id: ia
+  nombre: "Inteligencia artificial"
+  cdu: "004.8"
+  color: "#7b4ae2"
+  descripcion: "Modelos de lenguaje, clasificación automática, transcripción, búsqueda semántica… y sus usos en bibliotecas y archivos."
+
+- id: programacion
+  nombre: "Programación"
+  cdu: "004.43"
+  color: "#2f6fd3"
+  descripcion: "Python, JavaScript y scripts para automatizar tareas documentales."
+
+- id: datos
+  nombre: "Bases de datos"
+  cdu: "004.65"
+  color: "#1f9d6b"
+  descripcion: "SQL, SPARQL, catálogos, metadatos y datos abiertos."
+
+- id: documentacion
+  nombre: "Documentación"
+  cdu: "02"
+  color: "#c8382f"
+  descripcion: "Biblioteconomía, archivística y gestión de la información con ojos de programador."
+
+- id: recursos
+  nombre: "Herramientas"
+  cdu: "03"
+  color: "#c98a12"
+  descripcion: "Programas, webs y recursos gratuitos probados y recomendados."

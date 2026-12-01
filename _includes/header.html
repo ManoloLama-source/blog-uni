@@ -1,0 +1,21 @@
+{%- assign avisos_on = false -%}
+{%- if site.onesignal_app_id and site.onesignal_app_id != "" -%}{%- assign avisos_on = true -%}{%- endif -%}
+<header class="topbar">
+  <a class="logo" href="{{ '/' | relative_url }}" aria-label="{{ site.title }} — inicio">
+    <span class="logo__card" aria-hidden="true"><i></i></span>
+    <span class="logo__name">{{ site.title }}</span>
+  </a>
+  <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menú</button>
+  <nav class="nav" id="nav" aria-label="Principal">
+    <a href="{{ '/' | relative_url }}#articulos"{% if page.layout == 'post' %} aria-current="page"{% endif %}>Artículos</a>
+    <a href="{{ '/cursos/' | relative_url }}"{% if page.collection == 'cursos' or page.collection == 'lecciones' or page.url == '/cursos/' %} aria-current="page"{% endif %}>Cursos</a>
+    <a href="{{ '/ejercicios/' | relative_url }}"{% if page.url == '/ejercicios/' %} aria-current="page"{% endif %}>Ejercicios</a>
+    <a href="{{ '/recursos/' | relative_url }}"{% if page.url == '/recursos/' %} aria-current="page"{% endif %}>Recursos</a>
+    <a href="{{ '/sobre/' | relative_url }}"{% if page.url == '/sobre/' %} aria-current="page"{% endif %}>Sobre el blog</a>
+    <a class="puntos" id="puntos" href="{{ '/ejercicios/' | relative_url }}" title="Ejercicios resueltos en este navegador" hidden><span aria-hidden="true">★</span> <span class="puntos__n">0</span><span class="sr-only"> ejercicios resueltos</span></a>
+    <button class="btn-avisos" id="btn-avisos" type="button"
+            data-onesignal="{{ avisos_on }}" data-feed="{{ '/feed.xml' | relative_url }}">
+      {% include icono-campana.html %}<span>Avisarme</span>
+    </button>
+  </nav>
+</header>
