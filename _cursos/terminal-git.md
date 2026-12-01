@@ -8,10 +8,15 @@ nivel: "Desde cero"
 description: "La línea de comandos para procesar miles de archivos y Git para guardar el historial de tus documentos y datos (como hace este blog)."
 ejemplo: "git commit -m \"Añade registros\""
 proximas:
-  - "La terminal sin miedo: moverse entre carpetas y archivos"
-  - "Procesar archivos en lote: renombrar, buscar, contar"
-  - "Git: el historial de versiones de tus documentos"
-  - "GitHub: colaborar y publicar"
+  - "Ramas y colaboración en GitHub"
+  - "Automatizar tareas con scripts"
+duracion: "≈ 45 min por lección"
 ---
 
-Curso en preparación. Activa los avisos para enterarte de cuándo sale la primera lección.
+## ¿Para quién es?
+
+Para quien trabaje con muchos archivos (digitalizaciones, exportaciones, datos) o quiera publicar y versionar su trabajo, como este blog.
+
+## Cómo funciona
+
+Los comandos se practican en la terminal de tu ordenador (en Windows, con Git Bash). Cada lección termina con un **test que se corrige solo**.

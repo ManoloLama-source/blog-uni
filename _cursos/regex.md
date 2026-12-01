@@ -10,9 +10,7 @@ practica: true
 description: "El «buscar y reemplazar» con superpoderes: encuentra fechas, ISBN o signaturas y normaliza miles de registros de golpe."
 ejemplo: "(\\p{L}+) (\\p{L}+)  →  $2, $1"
 proximas:
-  - "Validar ISBN, ISSN y DOI"
-  - "Regex en OpenRefine, en Python y en tu editor de texto"
-  - "Proyecto: normalizar un listado de autores"
+  - "Expresiones regulares en OpenRefine paso a paso"
 ---
 
 ## ¿Para qué sirve?

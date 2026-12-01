@@ -10,7 +10,6 @@ practica: true
 description: "Pregunta a la mayor base de conocimiento abierta del mundo: autores, obras, identificadores VIAF y BNE, lugares y fechas."
 ejemplo: "?obra wdt:P50 wd:Q41408 ."
 proximas:
-  - "Filtros, fechas y agregaciones"
   - "Mapas y gráficos con el Query Service"
   - "datos.bne.es y otros puntos SPARQL de bibliotecas"
 ---

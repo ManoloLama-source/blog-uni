@@ -10,8 +10,6 @@ practica: true
 description: "El formato de MARCXML, Dublin Core, EAD o TEI. Aprende a leerlo, a detectar errores y a extraer datos con XPath."
 ejemplo: "//registro[fecha < 1950]/titulo"
 proximas:
-  - "Espacios de nombres y Dublin Core a fondo"
-  - "MARCXML: el MARC 21 en XML"
   - "Transformar registros con XSLT"
   - "Validar con esquemas (XSD)"
 ---

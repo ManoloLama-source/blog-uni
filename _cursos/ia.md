@@ -8,11 +8,15 @@ nivel: "Sin programar"
 description: "Qué puede (y qué no puede) hacer la IA en un centro de documentación: resumir, clasificar, transcribir y buscar por significado."
 ejemplo: "prompt: «Propón 5 encabezamientos de materia para…»"
 proximas:
-  - "Cómo funciona un modelo de lenguaje, sin matemáticas"
-  - "Prompts para catalogar, resumir e indizar"
   - "Transcribir documentos manuscritos y audio"
   - "Búsqueda semántica en una colección propia"
-  - "Ética, sesgos y derechos de autor"
+duracion: "≈ 30 min por lección"
 ---
 
-Curso en preparación. Activa los avisos para enterarte de cuándo sale la primera lección.
+## ¿Para quién es?
+
+Para cualquier profesional de la información que quiera usar la IA con criterio: entender cómo funciona, sacarle partido en tareas documentales y saber dónde están los límites y los riesgos.
+
+## Cómo funciona
+
+No hace falta programar. Cada lección termina con un **test que se corrige solo**.

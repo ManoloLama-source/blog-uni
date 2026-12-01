@@ -10,10 +10,9 @@ practica: true
 description: "Automatiza tareas repetitivas: recorrer catálogos, limpiar registros, convertir metadatos y sacar estadísticas."
 ejemplo: "for libro in catalogo:\n    print(libro['titulo'])"
 proximas:
-  - "Funciones: escribe tus propias herramientas"
   - "Limpiar un CSV de registros bibliográficos con pandas"
-  - "Trabajar con JSON y APIs de datos abiertos"
   - "Web scraping responsable"
+  - "Gráficos con matplotlib"
 ---
 
 ## ¿Para quién es?

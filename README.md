@@ -4,7 +4,7 @@ Blog + cursillos hechos con **Jekyll** y alojados gratis en **GitHub Pages**.
 
 - Artículos clasificados por **secciones CDU** (004.8 IA, 004.43 Programación, 004.65 Bases de datos, 02 Documentación, 03 Herramientas) con una cajonera de catálogo para filtrar
 - **Cursos** con temario, lecciones en orden, progreso guardado en el navegador y botón "Marcar como completada"
-- **10 cursos**: SQL (4 lecciones), Python, Expresiones regulares, XML y XPath, SPARQL con Wikidata, HTML y CSS, JavaScript y JSON (1 lección cada uno), y IA, R y Terminal/Git como "Próximamente"
+- **10 cursos y 32 lecciones**: SQL (6), Python, Expresiones regulares, XML y XPath, SPARQL, HTML y CSS, JavaScript, IA y Terminal/Git (3 cada uno) y R (2)
 - **Consolas interactivas** en el navegador para SQL (sql.js), Python (Pyodide), regex, XPath, SPARQL (Wikidata en directo), HTML/CSS (vista previa) y JavaScript
 - Comentarios con **giscus**, botón **Avisarme** con **OneSignal**, feed RSS en `/feed.xml`
 - **Ejercicios autocorregidos**: botón *✓ Comprobar* que dice si la respuesta está bien o qué falla, con confeti, progreso y lección superada al resolverlos todos
@@ -95,6 +95,7 @@ Cómo se corrige cada lenguaje:
 | XPath | Los nodos o el valor que devuelve |
 | SPARQL | Los resultados de Wikidata |
 | HTML | Una lista de comprobaciones en `<textarea data-rol="comprobar">` (JSON) |
+| Test | Opción múltiple: `<div class="consola" data-lang="test" data-ejercicio markdown="0"><textarea data-rol="test">{"pregunta":"…","opciones":["A","B"],"correcta":1,"explicacion":"…"}</textarea></div>` |
 
 Extras: `<textarea data-rol="preparacion">` (código que se ejecuta antes, por ejemplo para cargar datos) y `data-solucion-flags="gmu"` (regex).
 

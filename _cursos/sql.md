@@ -10,9 +10,8 @@ practica: true
 description: "Aprende a consultar bases de datos con el catálogo de una biblioteca: buscar, filtrar, contar y cruzar libros, autores y préstamos."
 ejemplo: "SELECT titulo FROM libros WHERE anio < 1950;"
 proximas:
-  - "Añadir, cambiar y borrar registros (INSERT, UPDATE, DELETE)"
-  - "Crear tus propias tablas (CREATE TABLE y claves)"
   - "Proyecto: el catálogo de tu biblioteca personal"
+  - "Vistas e índices"
 ---
 
 ## ¿Para quién es?

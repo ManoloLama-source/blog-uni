@@ -10,8 +10,6 @@ practica: true
 description: "Las bases para crear la web de una biblioteca, una exposición virtual o tu propio portfolio. Con vista previa en directo."
 ejemplo: "<h1>Biblioteca Municipal</h1>"
 proximas:
-  - "Diseño con CSS: colores, tipografía y cajas"
-  - "Accesibilidad: webs para todo el mundo"
   - "Metadatos en la página: schema.org y Dublin Core"
   - "Publica tu web gratis con GitHub Pages"
 ---

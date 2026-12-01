@@ -352,6 +352,9 @@
       [/no such column: ([\w.]+)/i, function (m) { return "No existe la columna «" + m[1] + "». Revisa cómo se escribe o pulsa «Tablas»."; }],
       [/syntax error/i, function () { return "Error de sintaxis. Revisa comas, comillas y el orden: SELECT … FROM … WHERE … ORDER BY …"; }],
       [/incomplete input/i, function () { return "La consulta está incompleta. ¿Falta cerrar una comilla o un paréntesis?"; }],
+      [/table (\w+) already exists/i, function (m) { return "La tabla «" + m[1] + "» ya existe. Pulsa «Reiniciar» para empezar de cero (o bórrala antes con DROP TABLE " + m[1] + ";)."; }],
+      [/UNIQUE constraint failed: ([\w.]+)/i, function (m) { return "Ese valor de «" + m[1] + "» ya existe y la columna no admite repetidos (UNIQUE)."; }],
+      [/NOT NULL constraint failed: ([\w.]+)/i, function (m) { return "Falta un valor obligatorio en «" + m[1] + "» (NOT NULL)."; }],
       [/ambiguous column name: ([\w.]+)/i, function (m) { return "La columna «" + m[1] + "» está en varias tablas. Indica de cuál (por ejemplo libros." + m[1] + ")."; }]
     ];
     for (var i = 0; i < pistas.length; i++) { var m = msg.match(pistas[i][0]); if (m) return pistas[i][1](m); }
@@ -1017,6 +1020,65 @@
     }
   }
 
+  /* =================== Test de opción múltiple =================== */
+  /* <div class="consola" data-lang="test" data-ejercicio markdown="0"><textarea data-rol="test">
+       {"pregunta":"…","opciones":["A","B","C"],"correcta":1,"explicacion":"…","pistas":{"0":"…"}}
+     </textarea></div> */
+  var nTest = 0;
+  function consolaTest(caja) {
+    var txt = extraer(caja, "test");
+    var d;
+    try { d = JSON.parse(txt); } catch (e) { caja.appendChild(error("El test no es JSON válido: " + e.message)); return; }
+    nTest++;
+    var nombre = "test-" + nTest;
+    var prev = caja.previousElementSibling;
+    if (!prev || !prev.classList.contains("ejercicio")) {
+      var enun = el("div", "ejercicio");
+      var p = el("p");
+      p.appendChild(el("strong", null, (d.titulo || "Pregunta.") + " "));
+      p.appendChild(document.createTextNode(d.pregunta || ""));
+      enun.appendChild(p);
+      caja.parentNode.insertBefore(enun, caja);
+    }
+    var barra = el("div", "consola__barra");
+    barra.appendChild(el("span", "consola__tag", "Test"));
+    barra.appendChild(el("span", "consola__nota", "Elige una respuesta"));
+    caja.appendChild(barra);
+    var ops = el("div", "test__ops");
+    ops.setAttribute("role", "radiogroup");
+    var radios = [];
+    (d.opciones || []).forEach(function (o, i) {
+      var lab = el("label", "test__op");
+      lab.style.setProperty("--i", i);
+      var r = el("input");
+      r.type = "radio"; r.name = nombre; r.value = i;
+      radios.push(r);
+      lab.appendChild(r);
+      lab.appendChild(el("span", "test__letra", String.fromCharCode(65 + i)));
+      lab.appendChild(el("span", "test__txt", o));
+      r.addEventListener("change", function () {
+        Array.prototype.forEach.call(ops.children, function (x) { x.classList.remove("is-elegida", "is-mal", "is-bien"); });
+        lab.classList.add("is-elegida");
+      });
+      ops.appendChild(lab);
+    });
+    caja.appendChild(ops);
+    montarEjercicio(caja, {
+      solucionTexto: String.fromCharCode(65 + d.correcta) + ") " + d.opciones[d.correcta] + (d.explicacion ? "\n\n" + d.explicacion : ""),
+      ponerSolucion: function () { radios[d.correcta].checked = true; radios[d.correcta].dispatchEvent(new Event("change")); },
+      comprobar: function () {
+        var elegida = radios.filter(function (r) { return r.checked; })[0];
+        if (!elegida) return { ok: false, msg: "Primero elige una de las opciones." };
+        var i = +elegida.value;
+        var lab = elegida.parentNode;
+        lab.classList.remove("is-bien", "is-mal");
+        if (i === d.correcta) { lab.classList.add("is-bien"); return { ok: true, msg: d.explicacion || "" }; }
+        lab.classList.add("is-mal");
+        return { ok: false, msg: (d.pistas && d.pistas[String(i)]) || "Esa no es. Vuelve a leer la explicación de arriba y prueba otra vez." };
+      }
+    });
+  }
+
   /* =================== arranque =================== */
   var motores = { sql: motorSQL, python: motorPython, js: motorJS, javascript: motorJS, sparql: motorSPARQL };
   function montar(caja) {
@@ -1026,6 +1088,7 @@
     caja.classList.add("consola", "consola--" + lang);
     try {
       if (lang === "regex") consolaRegex(caja);
+      else if (lang === "test") consolaTest(caja);
       else if (lang === "xpath") consolaXPath(caja);
       else if (lang === "html") consolaHTML(caja);
       else if (motores[lang]) consolaCodigo(caja, motores[lang]);

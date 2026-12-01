@@ -10,7 +10,6 @@ practica: true
 description: "JSON es el formato en el que hablan las APIs de bibliotecas y datos abiertos. Aprende a leerlo, filtrarlo y pedir datos en directo."
 ejemplo: "libros.filter(l => l.anio < 1950)"
 proximas:
-  - "Funciones y métodos de arrays a fondo"
   - "Mostrar datos en una página web"
   - "Un buscador sencillo para tu colección"
 ---

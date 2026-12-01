@@ -27,7 +27,3 @@ Además están los [cursillos]({{ '/cursos/' | relative_url }}), con lecciones e
 - **Avisos**: el botón *Avisarme* te manda una notificación con cada artículo o lección nueva.
 - **RSS**: añade [`feed.xml`]({{ '/feed.xml' | relative_url }}) a tu lector de noticias.
 - **Comentarios**: al final de cada artículo y lección, con tu cuenta de GitHub.
-
-## Contacto
-
-Pon aquí tu correo o tus redes.

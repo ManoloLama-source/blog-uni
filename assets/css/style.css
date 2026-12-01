@@ -670,3 +670,24 @@ code { font-family: var(--mono); font-size: .88em; background: var(--paper-2); p
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .retos-pag__head { align-items: start; }
 .retos-pag__marcador { align-self: center; }
+
+/* ---------- Test de opción múltiple ---------- */
+.consola--test { background: var(--card); }
+.consola--test .consola__tag { background: #ffd25e; }
+.test__ops { display: grid; gap: 8px; padding: 14px 16px 16px; background: var(--card); }
+.test__op {
+  display: flex; align-items: center; gap: 12px; padding: 10px 14px; cursor: pointer;
+  border: 1.5px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink);
+  font-size: .98rem; line-height: 1.4; transition: border-color .15s, transform .15s, background .2s;
+  animation: entra .3s both; animation-delay: calc(var(--i, 0) * 60ms);
+}
+.test__op:hover { border-color: var(--ink); transform: translateX(3px); }
+.test__op input { position: absolute; opacity: 0; pointer-events: none; }
+.test__letra { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--ink); font: 700 .8rem var(--mono); transition: all .2s; }
+.test__op.is-elegida { border-color: var(--ink); background: var(--paper); }
+.test__op.is-elegida .test__letra { background: var(--ink); color: var(--paper); }
+.test__op.is-bien { border-color: var(--green); background: rgba(31,157,107,.1); }
+.test__op.is-bien .test__letra { background: var(--green); border-color: var(--green); color: #fff; animation: pop .5s; }
+.test__op.is-mal { border-color: var(--red); background: rgba(200,56,47,.08); }
+.test__op.is-mal .test__letra { background: var(--red); border-color: var(--red); color: #fff; }
+.test__op:focus-within { outline: 3px solid var(--red); outline-offset: 2px; }
