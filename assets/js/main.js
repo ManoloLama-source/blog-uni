@@ -314,7 +314,21 @@
     b.addEventListener("click", function () {
       if (!onesignalOn) { location.href = feed; return; }
       window.OneSignalDeferred.push(function (OneSignal) {
-        if (OneSignal.User.PushSubscription.optedIn) return;
+        if (!OneSignal.Notifications.isPushSupported()) {
+          alert("Este navegador no admite notificaciones. Puedes seguir el blog por RSS.");
+          location.href = feed;
+          return;
+        }
+        if (OneSignal.User.PushSubscription.optedIn) {
+          alert("Los avisos ya están activados en este navegador.");
+          return;
+        }
+        if (OneSignal.Notifications.permissionNative === "denied") {
+          alert("Tienes las notificaciones bloqueadas para esta web.\n\n" +
+                "Pulsa el candado (o el icono) a la izquierda de la dirección, " +
+                "cambia «Notificaciones» a «Permitir» y recarga la página.");
+          return;
+        }
         if (OneSignal.Notifications.permission) OneSignal.User.PushSubscription.optIn();
         else OneSignal.Slidedown.promptPush({ force: true });
       });
