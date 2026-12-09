@@ -14,7 +14,7 @@ timezone: Europe/Madrid
 
 # Con dominio propio (ej. blog.tudominio.es) deja baseurl vacío.
 # Si lo publicas como https://TUUSUARIO.github.io/NOMBRE-REPO pon baseurl: "/NOMBRE-REPO"
-url: ""
+url: "https://bits-blog.manu-so.es"
 baseurl: ""
 
 # ---------- Comentarios (giscus) — valores de https://giscus.app ----------
@@ -26,7 +26,7 @@ giscus:
 
 # ---------- Avisos (OneSignal) ----------
 # Pega aquí tu App ID. Si lo dejas vacío, "Avisarme" lleva al RSS.
-onesignal_app_id: ""
+onesignal_app_id: "ca3c3504-3ba5-4277-92f8-949d03cc856f"
 
 # ---------- Redes (opcional) ----------
 redes:
