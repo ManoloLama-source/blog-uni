@@ -6,7 +6,7 @@
   var reducido = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- Efectos: confeti y avisos flotantes (los usa también consolas.js) ---------- */
-  var COLORES = ["#c8382f", "#1f9d6b", "#2f6fd3", "#d9a21b", "#7b4ae2", "#e0662f"];
+  var COLORES = ["#8e1230", "#a3cbe4", "#d8ad55", "#1d1216"];
   var FX = {
     confeti: function (x, y, n) {
       if (reducido || !document.body.animate) return;
@@ -57,36 +57,6 @@
   pintarPuntos(false);
   document.addEventListener("byf:ejercicio", function () { pintarPuntos(true); });
 
-  /* ---------- Aparición suave al hacer scroll ---------- */
-  if (!reducido && "IntersectionObserver" in window) {
-    var obs = new IntersectionObserver(function (entradas) {
-      entradas.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add("is-visible"); obs.unobserve(e.target); }
-      });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: .08 });
-    $$(".ficha, .curso-card, .prose > h2, .consola, .temario li, .recurso, .cta-avisos, .objetivos, .reto, .h-sec").forEach(function (el, i) {
-      el.classList.add("reveal");
-      var hermanos = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
-      el.style.setProperty("--d", (Math.min(hermanos, 8) * 60) + "ms");
-      obs.observe(el);
-    });
-  }
-
-  /* ---------- Efecto 3D suave en las tarjetas de curso ---------- */
-  if (!reducido && window.matchMedia("(hover: hover)").matches) {
-    $$(".curso-card").forEach(function (c) {
-      c.addEventListener("mousemove", function (e) {
-        var r = c.getBoundingClientRect();
-        var x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-        c.style.setProperty("--rx", (-y * 6).toFixed(2) + "deg");
-        c.style.setProperty("--ry", (x * 8).toFixed(2) + "deg");
-        c.style.setProperty("--mx", ((x + .5) * 100).toFixed(1) + "%");
-        c.style.setProperty("--my", ((y + .5) * 100).toFixed(1) + "%");
-      });
-      c.addEventListener("mouseleave", function () { c.style.setProperty("--rx", "0deg"); c.style.setProperty("--ry", "0deg"); });
-    });
-  }
-
   /* ---------- Menú móvil ---------- */
   var menuBtn = $("#menu-btn"), nav = $("#nav");
   if (menuBtn && nav) {
@@ -94,35 +64,6 @@
       var abierto = nav.classList.toggle("is-open");
       menuBtn.setAttribute("aria-expanded", abierto ? "true" : "false");
     });
-  }
-
-  /* ---------- Máquina de escribir de la portada ---------- */
-  var typer = $("#typer");
-  if (typer) {
-    var lineas = [];
-    try { lineas = JSON.parse(typer.dataset.lineas); } catch (e) {}
-    var reducido = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reducido) {
-      typer.textContent = lineas.join("\n");
-    } else {
-      var li = 0, ci = 0;
-      (function paso() {
-        if (li >= lineas.length) {
-          setTimeout(function () { typer.textContent = ""; li = 0; ci = 0; paso(); }, 3500);
-          return;
-        }
-        var linea = lineas[li];
-        if (ci <= linea.length) {
-          var hecho = lineas.slice(0, li).join("\n");
-          typer.textContent = (hecho ? hecho + "\n" : "") + linea.slice(0, ci);
-          ci++;
-          setTimeout(paso, 38 + Math.random() * 50);
-        } else {
-          li++; ci = 0;
-          setTimeout(paso, 380);
-        }
-      })();
-    }
   }
 
   /* ---------- Cajonera: filtrar artículos por sección ---------- */
@@ -148,6 +89,9 @@
         if (ok) { n++; f.style.animation = "none"; void f.offsetWidth; f.style.animation = ""; }
       });
       if (vacio) vacio.hidden = n !== 0;
+      var pie = $("#mueble-pie"), total = +btn.dataset.n || 0;
+      if (pie) pie.textContent = btn.dataset.nombre + ": " + (total === 0 ? "cajón vacío de momento" : total === 1 ? "ver 1 artículo" : "ver " + total + " artículos");
+      document.dispatchEvent(new CustomEvent("byf:cajon", { detail: id }));
       if (!opts.sinHash) {
         try { history.replaceState(null, "", id === "todas" ? location.pathname : "#" + id); } catch (e) {}
       }
