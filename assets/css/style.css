@@ -868,8 +868,8 @@ code { font-family: var(--mono); font-size: .88em; background: var(--paper-2); p
     .nav a:not(.puntos), .footer__links a { position: relative; border-bottom-color: transparent; }
     .nav a:not(.puntos)::after, .footer__links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: var(--red); transform: scaleX(0); transform-origin: right; transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
     .nav a:not(.puntos):hover::after, .nav a[aria-current="page"]::after, .footer__links a:hover::after { transform: scaleX(1); transform-origin: left; }
-    .prose :is(p, li, td) > a { background: linear-gradient(rgb(200 56 47 / .16), rgb(200 56 47 / .16)) 0 100% / 100% 0 no-repeat; transition: background-size .25s cubic-bezier(.2, .8, .2, 1); }
-    .prose :is(p, li, td) > a:hover { background-size: 100% 100%; }
+    .prose :is(p, :not([class]) > li, td) > a { background: linear-gradient(rgb(200 56 47 / .16), rgb(200 56 47 / .16)) 0 100% / 100% 0 no-repeat; transition: background-size .25s cubic-bezier(.2, .8, .2, 1); }
+    .prose :is(p, :not([class]) > li, td) > a:hover { background-size: 100% 100%; }
 
     .btn-avisos { transition: transform .2s cubic-bezier(.2, .8, .2, 1), background-color .2s; }
     .btn-avisos:hover { transform: translateY(-2px) scale(1.03); }
@@ -905,7 +905,7 @@ code { font-family: var(--mono); font-size: .88em; background: var(--paper-2); p
 
     /* cursos: el círculo de color se expande por la tarjeta */
     .curso-card::after { transition: transform .6s cubic-bezier(.2, .8, .2, 1), opacity .4s; pointer-events: none; }
-    .curso-card:hover::after { transform: scale(5.5); opacity: .24; }
+    .curso-card:hover::after { transform: scale(8); opacity: .24; }
     .curso-card > * { position: relative; z-index: 1; }
     .curso-card__lang { transition: transform .25s cubic-bezier(.3, 1.6, .5, 1); transform-origin: left; }
     .curso-card:hover .curso-card__lang { transform: scale(1.12) rotate(-2deg); }
