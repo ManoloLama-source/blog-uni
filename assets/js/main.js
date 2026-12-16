@@ -57,6 +57,21 @@
   pintarPuntos(false);
   document.addEventListener("byf:ejercicio", function () { pintarPuntos(true); });
 
+  /* ---------- Entradas: cada pieza aparece al llegar a ella, una detrás de otra ---------- */
+  if (document.documentElement.classList.contains("anima")) {
+    var entradas = new IntersectionObserver(function (lista) {
+      var turno = 0;
+      lista.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.style.setProperty("--d", Math.min(turno++, 9) * 75 + "ms");
+        e.target.classList.add("visto");
+        entradas.unobserve(e.target);
+      });
+    }, { rootMargin: "100000px 0px -24px 0px" });
+    $$(".ficha, .articulos .ficha-hero, .curso-card, .recursos > li, .fichas-cdu > li, .reto, .cajon, .temario li, .h-sec, .prose > h2, .recursos-grupo h2, " +
+       ".indice, .cartulina, .cta-avisos, .objetivos, .curso__info, .filtros, .fuentes, .pager a, .footer__logo").forEach(function (el) { entradas.observe(el); });
+  }
+
   /* ---------- Índice de la página, sacado de los títulos ---------- */
   var indice = $("[data-indice]");
   var titulos = $$(".trio__centro .prose > h2");

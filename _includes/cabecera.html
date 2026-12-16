@@ -4,7 +4,8 @@
     <div class="cab__txt">
       {{ include.sello }}
       {%- if include.ruta -%}<p class="kicker">{{ include.ruta }}</p>{%- endif -%}
-      <h1 class="doc__title">{{ include.titulo }}</h1>
+      {%- assign palabras = include.titulo | split: " " %}
+      <h1 class="doc__title">{% for p in palabras %}<span class="pal"><span style="--i:{{ forloop.index0 }}">{{ p }}</span></span> {% endfor %}</h1>
       {%- if include.lead -%}<p class="doc__lead">{{ include.lead }}</p>{%- endif -%}
       {{ include.pie }}
     </div>

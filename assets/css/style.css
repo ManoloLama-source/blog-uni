@@ -257,6 +257,7 @@ code { font-family: var(--mono); font-size: .88em; background: var(--paper-2); p
 }
 .cab__in { padding-inline: var(--gutter); min-height: 340px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 27vw); gap: 24px clamp(32px, 6vw, 130px); align-items: center; }
 .cab__txt { padding: clamp(34px, 4vw, 64px) 0; }
+.doc__title .pal { max-width: 100%; }
 .doc__title { font-family: var(--serif); font-weight: 700; font-size: clamp(2.3rem, 4.4vw, 4.6rem); line-height: 1.05; letter-spacing: -.022em; margin: .22em 0 .32em; max-width: 24ch; text-wrap: balance; overflow-wrap: break-word; }
 .doc__lead { font-size: clamp(1.1rem, 1.35vw, 1.3rem); line-height: 1.55; color: var(--ink-2); margin: 0; max-width: 64ch; }
 
@@ -816,7 +817,7 @@ code { font-family: var(--mono); font-size: .88em; background: var(--paper-2); p
   @view-transition { navigation: auto; }
   .topbar { view-transition-name: cabecera; }
   ::view-transition-old(root) { animation: sale .18s ease both; }
-  ::view-transition-new(root) { animation: llega .42s cubic-bezier(.2, .8, .2, 1) both; }
+  ::view-transition-new(root) { animation: llega .5s cubic-bezier(.2, .8, .2, 1) both; }
 
   .logo__card { transition: transform .3s cubic-bezier(.3, 1.6, .5, 1); }
   .logo:hover .logo__card { transform: rotate(-6deg) scale(1.08); }
@@ -827,31 +828,125 @@ code { font-family: var(--mono); font-size: .88em; background: var(--paper-2); p
   .hero__glifos span { animation: flota var(--t, 18s) ease-in-out infinite alternate; animation-delay: var(--dl, 0s); }
   .mueble__lienzo { animation: aparece .5s both; }
 
-  .doc__title, .doc__lead, .cab .kicker { animation: sube .65s cubic-bezier(.16, 1, .3, 1) both; }
-  .doc__lead { animation-delay: .08s; }
-  .gaveta i { animation: asoma .8s cubic-bezier(.2, 1.1, .3, 1) both; }
-  .gaveta i:nth-child(1) { animation-delay: .34s; } .gaveta i:nth-child(2) { animation-delay: .24s; } .gaveta i:nth-child(3) { animation-delay: .14s; }
-  .gaveta__frente { animation: sube .6s cubic-bezier(.16, 1, .3, 1) both; }
-  .curso__ficha { animation: caeFicha 1s cubic-bezier(.2, 1.2, .4, 1) .1s both; }
-  .temario a { transition: padding-left .25s cubic-bezier(.2, .8, .2, 1), background-color .2s; }
-  .temario a:hover { padding-left: 24px; }
+  /* --- Al abrir una página --- */
+  .doc__title .pal > span { animation-duration: .8s; animation-delay: calc(var(--i) * 60ms + 60ms); }
+  .cab .kicker, .cab .curso__datos, .cab .btn, .doc__lead { animation: sube .7s cubic-bezier(.16, 1, .3, 1) backwards; }
+  .doc__lead { animation-delay: .28s; } .cab .curso__datos { animation-delay: .38s; } .cab .btn { animation-delay: .48s; }
+  .cab .sello { animation: estampa .5s cubic-bezier(.3, 1.5, .5, 1) .35s backwards; }
+  .gaveta__frente { animation: cajonAbre .8s cubic-bezier(.16, 1, .3, 1) backwards; }
+  .gaveta i { animation: asoma .85s cubic-bezier(.2, 1.25, .3, 1) backwards; }
+  .gaveta i:nth-child(3) { animation-delay: .3s; } .gaveta i:nth-child(2) { animation-delay: .42s; } .gaveta i:nth-child(1) { animation-delay: .54s; }
+  .curso__ficha, .marcador, .error404 .ficha-hero { animation: caeFicha 1s cubic-bezier(.2, 1.2, .4, 1) .15s backwards; }
+  .trio__centro > .prose, .pagina > p:first-child, .progreso { animation: sube .8s cubic-bezier(.16, 1, .3, 1) .35s backwards; }
+  .hero .kicker, .hero .hero__lead, .hero .hero__btns { animation: sube .8s cubic-bezier(.16, 1, .3, 1) backwards; }
+  .hero .hero__lead { animation-delay: .5s; } .hero .hero__btns { animation-delay: .65s; }
+
+  /* --- Al llegar a cada pieza: main.js le pone .visto y su turno en --d --- */
+  .anima :is(.ficha, .articulos .ficha-hero, .curso-card, .recursos > li, .fichas-cdu > li, .reto, .cajon, .temario li, .h-sec, .prose > h2, .recursos-grupo h2,
+    .indice, .cartulina, .cta-avisos, .objetivos, .curso__info, .filtros, .fuentes, .pager a, .footer__logo):not(.visto) { opacity: 0; animation: none; }
+  .visto { animation: sube .7s cubic-bezier(.16, 1, .3, 1) var(--d, 0ms) backwards; }
+  /* las fichas se reparten como cartas */
+  :is(.ficha, .ficha-hero, .curso-card, .fichas-cdu > li, .recursos > li).visto { animation: reparte .75s cubic-bezier(.2, 1.1, .3, 1) var(--d, 0ms) backwards; }
+  :is(.curso-card, .fichas-cdu > li, .recursos > li):nth-child(even).visto { --giro: -5deg; }
+  .cajon.visto { animation: encaja .6s cubic-bezier(.3, 1.4, .5, 1) var(--d, 0ms) backwards; }
+  :is(.temario li, .indice, .filtros, .objetivos).visto { animation-name: deIzquierda; }
+  :is(.cartulina, .curso__info, .trio__lado .cta-avisos).visto { animation-name: deDerecha; }
+  :is(.h-sec, .prose > h2, .recursos-grupo h2, .footer__logo).visto { animation: escribe .8s cubic-bezier(.3, 0, .2, 1) var(--d, 0ms) backwards; }
+  .recursos-grupo h2 small { animation: none; }
+  .visto > small { animation: estampa .5s cubic-bezier(.3, 1.5, .5, 1) .5s backwards; }
+  .gaveta i, .gaveta__frente, .curso__ficha, .marcador, .cartulina, .curso__lang { transition: transform .35s cubic-bezier(.2, 1.2, .3, 1), box-shadow .25s; }
 
   @supports (animation-timeline: view()) {
-    .curso-card, .h-sec, .prose > h2, .cajonera, .articulos .ficha-hero, .temario:not(.temario--side) li, .recursos li, .cta-avisos, .fuentes, .fichas-cdu li {
-      animation: eleva linear both; animation-timeline: view(); animation-range: entry 0% cover 14%;
-    }
+    .prose .consola, .prose > div.highlight, .prose > table, .prose > blockquote { animation: eleva linear both; animation-timeline: view(); animation-range: entry 0% cover 14%; }
     /* cuánto llevas leído */
     body:not(.home) .topbar::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1.5px; height: 3px; background: var(--red); transform-origin: left; animation: leido linear both; animation-timeline: scroll(root); }
   }
+
+  /* --- Al pasar el ratón --- */
+  @media (hover: hover) {
+    /* enlaces: la línea roja se dibuja de izquierda a derecha */
+    .nav a:not(.puntos), .footer__links a { position: relative; border-bottom-color: transparent; }
+    .nav a:not(.puntos)::after, .footer__links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: var(--red); transform: scaleX(0); transform-origin: right; transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
+    .nav a:not(.puntos):hover::after, .nav a[aria-current="page"]::after, .footer__links a:hover::after { transform: scaleX(1); transform-origin: left; }
+    .prose :is(p, li, td) > a { background: linear-gradient(rgb(200 56 47 / .16), rgb(200 56 47 / .16)) 0 100% / 100% 0 no-repeat; transition: background-size .25s cubic-bezier(.2, .8, .2, 1); }
+    .prose :is(p, li, td) > a:hover { background-size: 100% 100%; }
+
+    .btn-avisos { transition: transform .2s cubic-bezier(.2, .8, .2, 1), background-color .2s; }
+    .btn-avisos:hover { transform: translateY(-2px) scale(1.03); }
+    .btn-avisos:active { transform: scale(.97); }
+    .sello, .recursos-grupo h2 small { transition: transform .25s cubic-bezier(.3, 1.6, .5, 1), color .2s, background-color .2s; }
+    .sello:hover { transform: rotate(0) scale(1.06); }
+    .recursos-grupo:hover h2 small { transform: rotate(2deg) scale(1.08); }
+
+    /* el cajón de la cabecera se abre un poco más y asoman las fichas */
+    .cab:hover .gaveta__frente { transform: translateY(12px); }
+    .cab:hover .gaveta i:nth-child(1) { transform: translateY(-20px) rotate(1.2deg); }
+    .cab:hover .gaveta i:nth-child(2) { transform: translateY(-13px) rotate(-.8deg); transition-delay: .04s; }
+    .cab:hover .gaveta i:nth-child(3) { transform: translateY(-6px); transition-delay: .08s; }
+    .cab:hover .curso__ficha { transform: rotate(0) translate(-3px, -4px); box-shadow: 12px 13px 0 var(--sec); }
+    .cab:hover .marcador { transform: rotate(0) scale(1.05); }
+
+    /* cajones de madera: tiras del pomo y sale la etiqueta */
+    .cajon__label, .cajon__knob { transition: transform .25s cubic-bezier(.3, 1.5, .5, 1); }
+    .cajon:not(.is-on):hover { transform: translateY(4px) scale(1.025); box-shadow: inset 0 1px 0 rgb(255 255 255 / .25), 0 10px 16px rgb(40 22 8 / .45); z-index: 1; }
+    .cajon:hover .cajon__knob { transform: translateY(3px) scaleY(1.35); }
+    .cajon:hover .cajon__label { transform: translateY(-2px); }
+
+    /* fichas: se enderezan, se levantan y la perforación se llena de tinta */
+    .ficha__hole, .ficha__title, .cartulina::after { transition: background-color .25s, transform .25s; }
+    .ficha:hover .ficha__hole, .cartulina:hover::after { background: var(--sec); transform: scale(1.35); }
+    .ficha__title, .recurso b, .curso-card h3, .fichas-cdu strong { text-decoration: underline 2px transparent; text-underline-offset: 4px; transition: text-decoration-color .25s; }
+    .ficha:hover .ficha__title, .recurso:hover b, .curso-card:hover h3, .fichas-cdu a:hover strong { text-decoration-color: var(--sec, currentColor); }
+    .ficha-hero { transition: transform .4s cubic-bezier(.2, 1.2, .3, 1), box-shadow .3s; }
+    .ficha-hero .terminal { transition: transform .4s cubic-bezier(.2, 1.2, .3, 1); }
+    .ficha-hero:hover { transform: rotate(0) translate(-3px, -4px); box-shadow: 12px 13px 0 var(--ink), 0 30px 60px rgb(29 36 51 / .18); }
+    .ficha-hero:hover .terminal { transform: rotate(0) scale(1.02); }
+    .cartulina:hover { transform: translate(-2px, -3px); box-shadow: 7px 8px 0 var(--sec); }
+
+    /* cursos: el círculo de color se expande por la tarjeta */
+    .curso-card::after { transition: transform .6s cubic-bezier(.2, .8, .2, 1), opacity .4s; pointer-events: none; }
+    .curso-card:hover::after { transform: scale(5.5); opacity: .24; }
+    .curso-card > * { position: relative; z-index: 1; }
+    .curso-card__lang { transition: transform .25s cubic-bezier(.3, 1.6, .5, 1); transform-origin: left; }
+    .curso-card:hover .curso-card__lang { transform: scale(1.12) rotate(-2deg); }
+
+    .temario a { transition: background-color .2s; }
+    .temario__n, .temario__t, .temario__ok { transition: transform .25s cubic-bezier(.2, 1.2, .3, 1), border-color .2s; }
+    .temario a:hover .temario__t { transform: translateX(7px); }
+    .temario a:hover .temario__n { transform: scale(1.25); transform-origin: left; }
+    .temario a:hover .temario__ok { transform: scale(1.15); border-color: var(--sec); }
+    .indice a { transition: transform .2s, color .2s, border-color .2s; }
+    .indice a:hover { transform: translateX(5px); }
+
+    .filtro-reto:hover, .tag:hover { transform: translateY(-2px); }
+    .tag { transition: transform .2s, border-color .2s; }
+    .tag:hover { border-color: var(--sec); }
+    .consola, .cta-avisos, .pager a, .objetivos, .curso__info { transition: transform .25s cubic-bezier(.2, .8, .2, 1), box-shadow .25s, border-color .2s; }
+    .consola:hover { box-shadow: 6px 6px 0 var(--sec); }
+    .cta-avisos:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--red); }
+    .cta-avisos:hover .ico { animation: campana .7s ease; transform-origin: 50% 0; }
+    .pager a:hover { transform: translateX(-5px); box-shadow: 4px 4px 0 var(--sec); }
+    .pager .pager__next:hover { transform: translateX(5px); }
+    .consola__btn, .consola__run { transition: transform .15s, filter .15s, border-color .15s; }
+    .consola__btn:hover, .consola__run:hover { transform: translateY(-1px); }
+  }
+
   @keyframes palabra { from { transform: translateY(115%) rotate(4deg); } }
   @keyframes aparece { from { opacity: 0; } }
   @keyframes subraya { from { transform: scaleX(0); } }
   @keyframes flota { from { transform: translateY(0) rotate(-4deg); } to { transform: translateY(-40px) rotate(4deg); } }
   @keyframes caeFicha { from { opacity: 0; transform: translateY(-60px) rotate(-8deg); } }
   @keyframes sale { to { opacity: 0; } }
-  @keyframes llega { from { opacity: 0; transform: translateY(14px); } }
+  @keyframes llega { from { opacity: 0; transform: translateY(22px); } }
   @keyframes sube { from { opacity: 0; translate: 0 34px; } }
   @keyframes eleva { from { translate: 0 30px; } }
+  @keyframes reparte { from { opacity: 0; translate: 0 70px; rotate: var(--giro, 5deg); scale: .94; } }
+  @keyframes encaja { from { opacity: 0; translate: 0 -46px; } }
+  @keyframes deIzquierda { from { opacity: 0; translate: -44px 0; } }
+  @keyframes deDerecha { from { opacity: 0; translate: 44px 0; } }
+  @keyframes escribe { from { opacity: 0; clip-path: inset(-10% 100% -20% 0); } to { clip-path: inset(-10% -5% -20% 0); } }
+  @keyframes estampa { from { opacity: 0; scale: 2.1; rotate: -14deg; } }
+  @keyframes cajonAbre { from { transform: translateY(170px); } }
   @keyframes asoma { from { transform: translateY(210px); } }
   @keyframes leido { from { transform: scaleX(0); } }
   @keyframes campana { 20% { rotate: 16deg; } 45% { rotate: -13deg; } 70% { rotate: 8deg; } }
@@ -860,3 +955,4 @@ code { font-family: var(--mono); font-size: .88em; background: var(--paper-2); p
   *, *::before, *::after { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
 }
+@media print { .anima * { opacity: 1 !important; animation: none !important; } }

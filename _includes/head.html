@@ -3,6 +3,12 @@
 <meta name="theme-color" content="#f4efe3">
 {% seo %}
 {% feed_meta %}
+<script>
+  if (window.IntersectionObserver && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.documentElement.classList.add("anima");
+    setTimeout(function () { if (!window.BYF_FX) document.documentElement.classList.remove("anima"); }, 3000);
+  }
+</script>
 <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

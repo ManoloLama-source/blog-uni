@@ -12,7 +12,9 @@ permalink: /sobre/
 
 ## Quién escribe
 
-Escribe aquí quién eres: qué estudias, a qué te dedicas y por qué te interesa este cruce entre tecnología y documentación.
+Soy **{{ site.author }}**, estudiante de **Información y Documentación**.
+
+Aquí cuento lo que voy aprendiendo sobre inteligencia artificial, bases de datos y programación, siempre con ejemplos de bibliotecas, archivos y catálogos. La idea es sencilla: quien sabe organizar la información y además sabe un poco de código tiene ventaja.
 
 ## Cómo está organizado
 
