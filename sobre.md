@@ -1,7 +1,9 @@
 ---
 layout: page
 title: Sobre el blog
-kicker: "00 · Generalidades"
+cdu: "00"
+rotulo: "Generalidades"
+clase: "pagina--sobre"
 description: "Quién escribe Bits & Fichas y de qué va todo esto."
 permalink: /sobre/
 ---
@@ -16,14 +18,15 @@ Escribe aquí quién eres: qué estudias, a qué te dedicas y por qué te intere
 
 Los artículos están clasificados con la **CDU** (Clasificación Decimal Universal), como los libros de una biblioteca:
 
-{% for s in site.data.secciones %}
-- <strong style="color: {{ s.color }}">{{ s.cdu }} · {{ s.nombre }}</strong>: {{ s.descripcion }}
-{%- endfor %}
+<ul class="fichas-cdu">
+{%- for s in site.data.secciones -%}
+<li style="--sec: {{ s.color }}"><a href="{{ '/' | relative_url }}#{{ s.id }}"><b>{{ s.cdu }}</b><strong>{{ s.nombre }}</strong><span>{{ s.descripcion }}</span></a></li>
+{%- endfor -%}
+</ul>
 
 Además están los [cursillos]({{ '/cursos/' | relative_url }}), con lecciones en orden y ejercicios, y una página de [recursos]({{ '/recursos/' | relative_url }}).
 
 ## Seguir el blog
 
 - **Avisos**: el botón *Avisarme* te manda una notificación con cada artículo o lección nueva.
-- **RSS**: añade [`feed.xml`]({{ '/feed.xml' | relative_url }}) a tu lector de noticias.
 - **Comentarios**: al final de cada artículo y lección, con tu cuenta de GitHub.

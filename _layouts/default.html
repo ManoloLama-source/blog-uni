@@ -10,10 +10,10 @@
     {{ content }}
   </main>
   {% include footer.html %}
-  <script src="{{ '/assets/js/main.js' | relative_url }}" defer></script>
+  <script src="{{ '/assets/js/main.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
   {%- if page.collection == "lecciones" or page.consola %}
   <script>window.BYF = { base: "{{ '/assets/' | relative_url }}", pyodide: "{{ site.pyodide_cdn | default: 'https://cdn.jsdelivr.net/npm/pyodide@0.29.5/' }}" };</script>
-  <script src="{{ '/assets/js/consolas.js' | relative_url }}" defer></script>
+  <script src="{{ '/assets/js/consolas.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
   {%- endif %}
 </body>
 </html>

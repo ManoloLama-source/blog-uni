@@ -1,0 +1,20 @@
+{%- comment -%} Cabecera de las páginas interiores. Parámetros: titulo, lead, ruta, pie, cdu, nombre, color, lado, sello {%- endcomment -%}
+<header class="cab" style="--sec: {{ include.color | default: '#c8382f' }}">
+  <div class="cab__in">
+    <div class="cab__txt">
+      {{ include.sello }}
+      {%- if include.ruta -%}<p class="kicker">{{ include.ruta }}</p>{%- endif -%}
+      <h1 class="doc__title">{{ include.titulo }}</h1>
+      {%- if include.lead -%}<p class="doc__lead">{{ include.lead }}</p>{%- endif -%}
+      {{ include.pie }}
+    </div>
+    {%- if include.lado -%}
+    {{ include.lado }}
+    {%- else -%}
+    <div class="gaveta" aria-hidden="true">
+      <i></i><i></i><i></i>
+      <div class="gaveta__frente"><p><b>{{ include.cdu }}</b><span>{{ include.nombre }}</span></p></div>
+    </div>
+    {%- endif -%}
+  </div>
+</header>

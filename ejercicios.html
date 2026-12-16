@@ -6,22 +6,20 @@ permalink: /ejercicios/
 consola: true
 body_class: pagina-retos
 ---
-<section class="retos-pag">
-  <header class="retos-pag__head">
-    <h1 class="doc__title">Ejercicios</h1>
-    <p class="doc__lead">Retos para practicar sin salir de la página. Escribe tu respuesta, pulsa <b>✓ Comprobar</b> y te dirá si está bien o qué falla. Tu progreso se guarda en este navegador.</p>
-    <div class="retos-pag__marcador">
-      <div class="marcador">
-        <span class="marcador__n" id="retos-hechos">0</span>
-        <span class="marcador__t">de <span id="retos-total">0</span><br>resueltos</span>
-      </div>
-      <div class="ejercicios-contador" hidden>
-        <span class="ejercicios-contador__txt"></span>
-        <span class="ejercicios-contador__puntos"></span>
-      </div>
-    </div>
-  </header>
-
+{%- capture lado -%}
+<div class="retos-pag__marcador">
+  <div class="marcador">
+    <span class="marcador__n" id="retos-hechos">0</span>
+    <span class="marcador__t">de <span id="retos-total">0</span><br>resueltos</span>
+  </div>
+  <div class="ejercicios-contador" hidden>
+    <span class="ejercicios-contador__txt"></span>
+    <span class="ejercicios-contador__puntos"></span>
+  </div>
+</div>
+{%- endcapture -%}
+{% include cabecera.html titulo="Ejercicios" lead="Retos para practicar sin salir de la página. Escribe tu respuesta, pulsa <b>✓ Comprobar</b> y te dirá si está bien o qué falla. Tu progreso se guarda en este navegador." lado=lado %}
+<section class="ancho retos-pag">
   <div class="filtros" role="group" aria-label="Filtrar retos">
     <div class="filtros__grupo">
       <span class="filtros__t">Lenguaje</span>

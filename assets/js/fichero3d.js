@@ -18,14 +18,14 @@ async function montar() {
   lienzo.className = "mueble__lienzo";
   lienzo.setAttribute("aria-hidden", "true");
 
-  try { await Promise.all([document.fonts.load("700 60px Archivo"), document.fonts.load("500 40px Archivo")]); } catch (e) {}
+  try { await Promise.all([document.fonts.load("600 60px 'IBM Plex Mono'"), document.fonts.load("600 40px 'IBM Plex Sans'")]); } catch (e) {}
 
   const escena = new THREE.Scene();
   const camara = new THREE.PerspectiveCamera(26, 1, 1, 240);
 
   /* ---------- Estudio: un foco grande y dos tiras de luz ---------- */
   const estudio = new THREE.Scene();
-  estudio.background = new THREE.Color(0x9a8d94);
+  estudio.background = new THREE.Color(0xa09684);
   const panel = (w, h, luz, pos) => {
     const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(luz, luz, luz), side: THREE.DoubleSide }));
     m.position.set(...pos); m.lookAt(0, 0, 0); estudio.add(m);
@@ -47,11 +47,26 @@ async function montar() {
   escena.add(sol);
 
   /* ---------- Materiales ---------- */
-  const esmalte = new THREE.MeshPhysicalMaterial({ color: 0x86b4d3, roughness: 0.42, clearcoat: 0.5, clearcoatRoughness: 0.3 });
-  const frente = new THREE.MeshPhysicalMaterial({ color: 0xa3cbe4, roughness: 0.36, clearcoat: 0.6, clearcoatRoughness: 0.25 });
-  const laton = new THREE.MeshPhysicalMaterial({ color: 0xd8ad55, metalness: 1, roughness: 0.24 });
-  const chapa = new THREE.MeshStandardMaterial({ color: 0x55788f, roughness: 0.6 });
-  const papel = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.9 });
+  /* madera: vetas dibujadas en un canvas, con el corte de cada pieza un poco distinto */
+  const vetas = textura(1024, 512, (x, w, h) => {
+    x.fillStyle = "#fff"; x.fillRect(0, 0, w, h);
+    for (let i = 0; i < 150; i++) {
+      const y = (i * 61.8) % h, a = 1.5 + (i % 5) * 1.3, f = 1 + (i % 2), fase = i * 1.7;
+      x.strokeStyle = `rgba(70,34,10,${0.04 + (i % 7) * 0.016})`; x.lineWidth = 0.8 + (i % 4) * 0.9;
+      x.beginPath();
+      for (let u = 0; u <= w; u += 16) x.lineTo(u, y + Math.sin(u / w * Math.PI * 2 * f + fase) * a);
+      x.stroke();
+    }
+  });
+  const madera = (color, corte = 0) => {
+    const map = vetas.clone();
+    map.wrapS = map.wrapT = THREE.RepeatWrapping; map.repeat.set(0.11, 0.2); map.offset.set(corte * 0.37, corte * 0.23);  map.needsUpdate = true;
+    return new THREE.MeshPhysicalMaterial({ color, map, roughness: 0.5, clearcoat: 0.35, clearcoatRoughness: 0.35 });
+  };
+  const esmalte = madera(0xa06c40);
+  const laton = new THREE.MeshPhysicalMaterial({ color: 0xd1ab55, metalness: 1, roughness: 0.24 });
+  const chapa = new THREE.MeshStandardMaterial({ color: 0x6b4526, roughness: 0.6 });
+  const papel = new THREE.MeshStandardMaterial({ color: 0xfffaf0, roughness: 0.9 });
 
   function contorno(w, h, r) {
     const s = new THREE.Shape(), x = -w / 2, y = -h / 2;
@@ -78,24 +93,25 @@ async function montar() {
     t.anisotropy = renderer.capabilities.getMaxAnisotropy();
     return t;
   }
-  function ajustar(ctx, texto, ancho, px, peso) {
-    do { ctx.font = `${peso} ${px}px Archivo, Arial, sans-serif`; px -= 2; } while (ctx.measureText(texto).width > ancho && px > 18);
+  const SANS = "'IBM Plex Sans', Arial, sans-serif", MONO = "'IBM Plex Mono', monospace";
+  function ajustar(ctx, texto, ancho, px, letra) {
+    do { ctx.font = `600 ${px}px ${letra}`; px -= 2; } while (ctx.measureText(texto).width > ancho && px > 18);
   }
   const etiqueta = (d) => textura(640, 256, (x, w, h) => {
-    x.fillStyle = "#fff"; x.fillRect(0, 0, w, h);
-    x.textAlign = "center"; x.fillStyle = "#8e1230";
-    ajustar(x, d.cdu, w - 60, 124, 700); x.fillText(d.cdu, w / 2, 122);
-    x.fillStyle = "#1d1216";
-    ajustar(x, d.nombre, w - 50, 66, 500); x.fillText(d.nombre, w / 2, 208);
+    x.fillStyle = "#fffdf7"; x.fillRect(0, 0, w, h);
+    x.textAlign = "center"; x.fillStyle = d.color;
+    ajustar(x, d.cdu, w - 60, 108, MONO); x.fillText(d.cdu, w / 2, 122);
+    x.fillStyle = "#1d2433";
+    ajustar(x, d.nombre, w - 50, 66, SANS); x.fillText(d.nombre, w / 2, 208);
   });
   const ficha = (d) => textura(900, 640, (x, w, h) => {
-    x.fillStyle = "#fff"; x.fillRect(0, 0, w, h);
-    x.strokeStyle = "#b9d6e8"; x.lineWidth = 3;
+    x.fillStyle = "#fffdf7"; x.fillRect(0, 0, w, h);
+    x.strokeStyle = "#d3dff2"; x.lineWidth = 3;
     for (let y = 210; y < h; y += 72) { x.beginPath(); x.moveTo(0, y); x.lineTo(w, y); x.stroke(); }
-    x.strokeStyle = "#8e1230"; x.lineWidth = 5;
+    x.strokeStyle = d.color; x.lineWidth = 5;
     x.beginPath(); x.moveTo(0, 118); x.lineTo(w, 118); x.stroke();
-    x.fillStyle = "#8e1230"; x.font = "700 76px Archivo, Arial, sans-serif"; x.fillText(d.cdu, 44, 90);
-    x.fillStyle = "#1d1216"; x.font = "500 50px Archivo, Arial, sans-serif";
+    x.fillStyle = d.color; x.font = `600 66px ${MONO}`; x.fillText(d.cdu, 44, 90);
+    x.fillStyle = "#1d2433"; x.font = `600 48px ${SANS}`;
     let linea = "", y = 192;
     for (const p of (d.ultimo || d.nombre).split(" ")) {
       if (x.measureText(linea + p).width > w - 90) { x.fillText(linea, 44, y); linea = ""; y += 72; }
@@ -119,7 +135,7 @@ async function montar() {
   /* sombra de contacto: se difumina sola y nunca se corta en el borde del lienzo */
   const mancha = textura(256, 256, (x, w, h) => {
     const g = x.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
-    g.addColorStop(0, "rgba(40,0,12,.85)"); g.addColorStop(0.55, "rgba(40,0,12,.6)"); g.addColorStop(1, "rgba(40,0,12,0)");
+    g.addColorStop(0, "rgba(58,36,18,.85)"); g.addColorStop(0.55, "rgba(58,36,18,.6)"); g.addColorStop(1, "rgba(58,36,18,0)");
     x.fillStyle = g; x.fillRect(0, 0, w, h);
   });
   const suelo = new THREE.Mesh(new THREE.PlaneGeometry(ancho * 1.34, F * 1.7), new THREE.MeshBasicMaterial({ map: mancha, transparent: true, depthWrite: false, toneMapped: false }));
@@ -140,7 +156,7 @@ async function montar() {
     g.position.set(-ancho / 2 + G + A / 2 + col * (A + G), alto / 2 - G - H / 2 - fila * (H + G), 0);
     const añade = (m, x, y, z) => { m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; g.add(m); return m; };
     const Z = F / 2;
-    añade(bloque(A - 0.1, H - 0.1, 0.26, frente, 0.08, 0.05), 0, 0, Z - 0.1);
+    añade(bloque(A - 0.1, H - 0.1, 0.26, madera(0xc8925c, i + 1), 0.08, 0.05), 0, 0, Z - 0.1);
     añade(new THREE.Mesh(marco, laton), 0, 0.42, Z + 0.04);
     const et = añade(new THREE.Mesh(new THREE.PlaneGeometry(2.86, 1.1), new THREE.MeshStandardMaterial({ map: etiqueta(d), roughness: 0.8 })), 0, 0.42, Z + 0.05);
     et.castShadow = false;
@@ -174,13 +190,16 @@ async function montar() {
   const cursos = JSON.parse(document.getElementById("cursos-datos").textContent);
   const CW = 3.6, CH = 2.4, geoCurso = new THREE.BoxGeometry(CW, CH, 0.05);
   const caraCurso = (c) => textura(720, 480, (x, w, h) => {
-    x.fillStyle = "#fff"; x.fillRect(0, 0, w, h);
-    x.fillStyle = c.color; x.fillRect(0, 0, w, 190);
-    x.fillStyle = "rgba(29,18,22,.27)"; x.fillRect(0, 0, w, 190);
-    x.fillStyle = "#d8ad55"; x.fillRect(0, 190, w, 8);
-    x.fillStyle = "#fff"; ajustar(x, c.lang, w - 80, 120, 700); x.fillText(c.lang, 40, 136);
-    x.fillStyle = "#1d1216"; x.font = "500 58px Archivo, Arial, sans-serif";
-    let linea = "", y = 280;
+    x.fillStyle = "#fffdf7"; x.fillRect(0, 0, w, h);
+    x.strokeStyle = "#d3dff2"; x.lineWidth = 3;
+    for (let y = 226; y < h; y += 68) { x.beginPath(); x.moveTo(0, y); x.lineTo(w, y); x.stroke(); }
+    x.fillStyle = c.color; x.fillRect(0, 150, w, 7);
+    ajustar(x, c.lang, w - 80, 96, MONO); x.fillText(c.lang, 40, 112);
+    x.fillStyle = "rgba(29,36,51,.3)"; x.fillText(c.lang, 40, 112); x.fillRect(0, 150, w, 7);
+    x.strokeStyle = "#1d2433"; x.lineWidth = 8; x.strokeRect(4, 4, w - 8, h - 8);
+    x.fillStyle = "#f4efe3"; x.lineWidth = 4; x.beginPath(); x.arc(w / 2, h - 34, 13, 0, 7); x.fill(); x.stroke();
+    x.fillStyle = "#1d2433"; x.font = `600 52px ${SANS}`;
+    let linea = "", y = 216;
     for (const p of c.titulo.split(" ")) {
       if (x.measureText(linea + p).width > w - 80) { x.fillText(linea, 40, y); linea = ""; y += 68; }
       linea += p + " ";

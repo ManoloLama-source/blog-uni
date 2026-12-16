@@ -12,9 +12,11 @@ layout: default
     {%- assign siguiente = lecciones[forloop.index] -%}
   {%- endif -%}
 {%- endfor -%}
-<div class="leccion" style="--sec: {{ curso.color | default: '#1f9d6b' }}">
+{%- capture ruta -%}<a href="{{ curso.url | relative_url }}">{{ curso.title }}</a>{%- endcapture -%}
+{%- capture rotulo -%}Lección {{ num }} de {{ lecciones.size }}{%- endcapture -%}
+{% include cabecera.html titulo=page.title lead=page.description ruta=ruta cdu=curso.lenguaje nombre=rotulo color=curso.color %}
+<div class="ancho trio trio--leccion" style="--sec: {{ curso.color | default: '#1f9d6b' }}">
   <aside class="leccion__side">
-    <a class="leccion__curso" href="{{ curso.url | relative_url }}">← {{ curso.title }}</a>
     <div class="progreso progreso--mini" data-curso="{{ page.curso }}" data-total="{{ lecciones.size }}">
       <div class="progreso__bar"><i></i></div>
       <span class="progreso__txt"></span>
@@ -32,11 +34,7 @@ layout: default
     </ol>
   </aside>
 
-  <article class="doc doc--leccion">
-    <header class="doc__head">
-      <p class="kicker">{{ curso.title }} · Lección {{ num }} de {{ lecciones.size }}</p>
-      <h1 class="doc__title">{{ page.title }}</h1>
-      {%- if page.description -%}<p class="doc__lead">{{ page.description }}</p>{%- endif -%}
+  <article class="trio__centro">
       {%- if page.objetivos -%}
       <div class="objetivos">
         <p>En esta lección aprenderás a:</p>
@@ -47,7 +45,6 @@ layout: default
         <span class="ejercicios-contador__txt"></span>
         <span class="ejercicios-contador__puntos"></span>
       </div>
-    </header>
 
     <div class="prose">
       {{ content }}
@@ -72,4 +69,8 @@ layout: default
 
     {% include giscus.html %}
   </article>
+
+  <div class="trio__lado">
+    <nav class="indice" aria-label="En esta lección" data-indice hidden></nav>
+  </div>
 </div>

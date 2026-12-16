@@ -6,7 +6,7 @@
   var reducido = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- Efectos: confeti y avisos flotantes (los usa también consolas.js) ---------- */
-  var COLORES = ["#8e1230", "#a3cbe4", "#d8ad55", "#1d1216"];
+  var COLORES = ["#c8382f", "#1f9d6b", "#2f6fd3", "#d9a21b", "#7b4ae2", "#e0662f"];
   var FX = {
     confeti: function (x, y, n) {
       if (reducido || !document.body.animate) return;
@@ -57,6 +57,45 @@
   pintarPuntos(false);
   document.addEventListener("byf:ejercicio", function () { pintarPuntos(true); });
 
+  /* ---------- Índice de la página, sacado de los títulos ---------- */
+  var indice = $("[data-indice]");
+  var titulos = $$(".trio__centro .prose > h2");
+  if (indice && titulos.length > 1) {
+    var rotulo = document.createElement("p"); rotulo.textContent = indice.getAttribute("aria-label");
+    var lista = document.createElement("ol");
+    titulos.forEach(function (h, i) {
+      if (!h.id) h.id = "apartado-" + (i + 1);
+      var li = document.createElement("li"), a = document.createElement("a");
+      a.href = "#" + encodeURIComponent(h.id); a.textContent = h.textContent;
+      li.appendChild(a); lista.appendChild(li);
+    });
+    indice.appendChild(rotulo); indice.appendChild(lista); indice.hidden = false;
+    var enlaces = $$("a", lista), pendiente = false;
+    var situar = function () {
+      pendiente = false;
+      var cual = 0;
+      titulos.forEach(function (h, i) { if (h.getBoundingClientRect().top < 160) cual = i; });
+      enlaces.forEach(function (a, i) { if (i === cual) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+    };
+    window.addEventListener("scroll", function () { if (!pendiente) { pendiente = true; requestAnimationFrame(situar); } }, { passive: true });
+    situar();
+  }
+
+  /* ---------- Efecto 3D suave en las tarjetas de curso ---------- */
+  if (!reducido && window.matchMedia("(hover: hover)").matches) {
+    $$(".curso-card").forEach(function (c) {
+      c.addEventListener("mousemove", function (e) {
+        var r = c.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        c.style.setProperty("--rx", (-y * 6).toFixed(2) + "deg");
+        c.style.setProperty("--ry", (x * 8).toFixed(2) + "deg");
+        c.style.setProperty("--mx", ((x + .5) * 100).toFixed(1) + "%");
+        c.style.setProperty("--my", ((y + .5) * 100).toFixed(1) + "%");
+      });
+      c.addEventListener("mouseleave", function () { c.style.setProperty("--rx", "0deg"); c.style.setProperty("--ry", "0deg"); });
+    });
+  }
+
   /* ---------- Menú móvil ---------- */
   var menuBtn = $("#menu-btn"), nav = $("#nav");
   if (menuBtn && nav) {
@@ -64,6 +103,34 @@
       var abierto = nav.classList.toggle("is-open");
       menuBtn.setAttribute("aria-expanded", abierto ? "true" : "false");
     });
+  }
+
+  /* ---------- Máquina de escribir de la portada ---------- */
+  var typer = $("#typer");
+  if (typer) {
+    var lineas = [];
+    try { lineas = JSON.parse(typer.dataset.lineas); } catch (e) {}
+    if (reducido) {
+      typer.textContent = lineas.join("\n");
+    } else {
+      var li = 0, ci = 0;
+      (function paso() {
+        if (li >= lineas.length) {
+          setTimeout(function () { typer.textContent = ""; li = 0; ci = 0; paso(); }, 3500);
+          return;
+        }
+        var linea = lineas[li];
+        if (ci <= linea.length) {
+          var hecho = lineas.slice(0, li).join("\n");
+          typer.textContent = (hecho ? hecho + "\n" : "") + linea.slice(0, ci);
+          ci++;
+          setTimeout(paso, 38 + Math.random() * 50);
+        } else {
+          li++; ci = 0;
+          setTimeout(paso, 380);
+        }
+      })();
+    }
   }
 
   /* ---------- Cajonera: filtrar artículos por sección ---------- */

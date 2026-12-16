@@ -1,6 +1,6 @@
 {%- assign cursos = site.cursos | sort: "orden" -%}
 {%- assign limite = include.limite | default: 99 -%}
-<div class="cursos">
+<div class="cursos {{ include.clase }}">
   {%- for c in cursos limit: limite -%}
   {%- assign n = site.lecciones | where: "curso", c.codigo | size -%}
   <a class="curso-card{% if n == 0 %} is-prox{% endif %}" href="{{ c.url | relative_url }}" style="--sec: {{ c.color }}">
